@@ -14,7 +14,7 @@ This guide explains what each source file and its major code sections do. Keep i
 - **Technical expertise section:** four skill-category cards.
 - **Selected projects section:** LISA and TraceNest project summaries, technologies and verified link/status presentation.
 - **Experience section:** current IT infrastructure support experience.
-- **Contact section:** closing message and GitHub contact action.
+- **Contact section:** inquiry form for name, email, topic and message, with a honeypot field and accessible submission status.
 - **Footer:** brand, copyright year placeholder and back-to-top link.
 
 ## JavaScript
