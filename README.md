@@ -1,37 +1,31 @@
-# Rajat Patel — Personal Portfolio
+# Rajat Patel — 3D-inspired Portfolio
 
-A responsive personal portfolio with light and dark themes, hosted with GitHub Pages.
+A responsive, single-page portfolio with a centered hero, restrained Three.js background, charcoal-and-champagne visual system, and project showcase.
 
-## Live site
+## Preview branch
 
-After GitHub Pages is enabled, the site will be available at:
+This redesign is being developed on `redesign/3d-portfolio`. The `main` branch is not changed.
 
-https://rajatpateldev.github.io/personal_portfolio/
+## Features
 
-## Add a project
+- Centered hero with a subtle, progressively enhanced Three.js scene.
+- CSS fallback if WebGL or the Three.js CDN is unavailable.
+- Sticky navigation and accessible mobile menu.
+- About, technical expertise, projects, experience and contact sections.
+- Responsive layout and reduced-motion support.
+- Project links open in a new tab with safe rel attributes.
 
-Open `script.js` and add an object to the `projects` array:
+## Project links
 
-```js
-{
-  name: "Project name",
-  type: "WEB APP / AI TOOL / LAB",
-  status: "LIVE",
-  description: "A short, accurate description of the project.",
-  url: "https://your-live-project-or-github-repository"
-}
-```
+- **LISA:** links to the source repository. A live demo is not advertised because one is not currently configured.
+- **TraceNest:** shown as a product concept; a public repository or live URL can be added when available.
 
-Use the live product URL when deployed. Otherwise, link directly to that project's GitHub repository. Do not mark a project LIVE until it is publicly accessible.
+Update the project cards in `index.html` when verified public demo or source URLs are ready.
 
-## Deployment
+## GitHub Pages
 
-The GitHub Actions workflow in `.github/workflows/pages.yml` deploys the repository contents to GitHub Pages whenever changes are pushed to `main`.
+The existing Pages workflow deploys from `main`. This feature branch is for review and testing. To preview it publicly without replacing the production site, configure a separate Pages preview workflow or deploy the branch to a dedicated preview environment. Merge to `main` only after review.
 
-In the repository, open **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**. The workflow will then publish the site.
+## Local preview
 
-## Customize
-
-- Edit content in `index.html`.
-- Change colors, layout and responsive styling in `styles.css`.
-- Add project cards in the `projects` array in `script.js`.
+Open `index.html` through a local static server (for example, VS Code Live Server). The Three.js enhancement loads from jsDelivr, while the rest of the page remains usable if that dependency is unavailable.
