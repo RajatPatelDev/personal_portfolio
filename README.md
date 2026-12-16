@@ -1,31 +1,65 @@
-# Rajat Patel — 3D-inspired Portfolio
+# Rajat Patel — Interactive Portfolio
 
-A responsive, single-page portfolio with a centered hero, restrained Three.js background, charcoal-and-champagne visual system, and project showcase.
+A responsive, single-page portfolio with a centered cinematic hero, subtle interactive Three.js scene, dimensional cards and a modular front-end structure.
 
-## Preview branch
+## Design system
 
-This redesign is being developed on `redesign/3d-portfolio`. The `main` branch is not changed.
+- Deep charcoal surfaces with restrained champagne and warm-metal accents.
+- Centered hero with pointer- and touch-responsive 3D geometry.
+- Consistent full-width section layouts and responsive content grids.
+- Perspective tilt interactions on skill, project and experience cards.
+- Reduced-motion support and a CSS-first fallback if WebGL or the Three.js CDN is unavailable.
 
-## Features
+## Project structure
 
-- Centered hero with a subtle, progressively enhanced Three.js scene.
-- CSS fallback if WebGL or the Three.js CDN is unavailable.
-- Sticky navigation and accessible mobile menu.
-- About, technical expertise, projects, experience and contact sections.
-- Responsive layout and reduced-motion support.
-- Project links open in a new tab with safe rel attributes.
+```text
+personal_portfolio/
+├── assets/
+│   ├── css/
+│   │   ├── main.css
+│   │   ├── tokens.css
+│   │   ├── base.css
+│   │   ├── header.css
+│   │   ├── hero.css
+│   │   ├── sections.css
+│   │   ├── cards.css
+│   │   └── responsive.css
+│   └── js/
+│       ├── main.js
+│       ├── navigation.js
+│       ├── card-interactions.js
+│       └── hero-scene.js
+├── index.html
+└── README.md
+```
 
-## Project links
+## JavaScript modules
 
-- **LISA:** links to the source repository. A live demo is not advertised because one is not currently configured.
-- **TraceNest:** shown as a product concept; a public repository or live URL can be added when available.
+- `main.js`: application entry point and module initialization.
+- `navigation.js`: accessible mobile navigation and keyboard dismissal.
+- `card-interactions.js`: pointer-based 3D tilt for cards on fine-pointer devices.
+- `hero-scene.js`: Three.js scene, pointer/touch parallax, responsive rendering and visibility-aware animation.
 
-Update the project cards in `index.html` when verified public demo or source URLs are ready.
+## CSS modules
 
-## GitHub Pages
+- `tokens.css`: color, typography, spacing and motion tokens.
+- `base.css`: resets, shared utilities and global foundations.
+- `header.css`: sticky header and navigation.
+- `hero.css`: centered hero and canvas layering.
+- `sections.css`: section grids, spacing and content hierarchy.
+- `cards.css`: dimensional cards and project visuals.
+- `responsive.css`: tablet, mobile and reduced-motion behavior.
+- `main.css`: stylesheet entry point importing the modules above.
 
-The existing Pages workflow deploys from `main`. This feature branch is for review and testing. To preview it publicly without replacing the production site, configure a separate Pages preview workflow or deploy the branch to a dedicated preview environment. Merge to `main` only after review.
+## Run locally
 
-## Local preview
+Use VS Code Live Server or any static HTTP server and open `index.html`. The Three.js module is loaded from jsDelivr; if it cannot load, the CSS hero treatment remains visible.
 
-Open `index.html` through a local static server (for example, VS Code Live Server). The Three.js enhancement loads from jsDelivr, while the rest of the page remains usable if that dependency is unavailable.
+## Projects
+
+- **LISA** links to its source repository. No live browser demo is advertised.
+- **TraceNest** is presented as a product concept. Add a verified public repository and demo URL when available.
+
+## Deployment
+
+Development happens on `redesign/3d-portfolio`. Keep the production `main` branch unchanged until the redesign has been reviewed and the preview deployment is verified.
