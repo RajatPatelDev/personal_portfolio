@@ -53,3 +53,5 @@ jobs:
       - name: Deploy combined Pages site
         id: deployment
         uses: actions/deploy-pages@v4
+
+# Preview workflow registered on the default branch; this branch update triggers its first preview deployment.
