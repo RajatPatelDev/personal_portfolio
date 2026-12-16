@@ -60,7 +60,8 @@ Adds pointer-driven parallax to the decorative visual layers inside project card
 | header.css | Sticky header, brand, navigation, active state and reading progress line. |
 | hero.css | Hero layout, canvas layering, typography, actions and scroll cue. |
 | sections.css | Section layout, text hierarchy, grids, reveal transitions and layout correction. |
-| cards.css | Skill, project and experience cards, 3D depth, lighting and project animations. |
+| cards.css | Skill, project and experience cards, 3D depth, lighting and card animations. |
+| project-scenes.css | Dedicated layered 3D visuals for LISA and TraceNest. || cards.css | Skill, project and experience cards, 3D depth, lighting and project animations. |
 | project-scenes.css | Dedicated layered 3D visuals for LISA and TraceNest. |
 | responsive.css | Tablet/mobile layout and reduced-motion overrides. |
 
