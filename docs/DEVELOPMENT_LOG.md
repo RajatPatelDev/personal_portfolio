@@ -40,6 +40,24 @@ This document records meaningful design and implementation changes on the `redes
 - Added orbital motion, breathing rings and floating project symbols to LISA and TraceNest visuals.
 - Added reduced-motion overrides for decorative animations.
 
+## Phase 3 — Interactive 3D project environments
+
+### Goals
+- Give LISA and TraceNest distinct visual identities inside the Projects section.
+- Add pointer-responsive depth without adding another WebGL renderer or heavy 3D dependency.
+- Keep project descriptions and source/demo links readable and independent of the decorative scenes.
+
+### Changes
+- Replaced the simple LISA orbit graphic with a layered AI-system map: central core, orbital paths, labeled memory/reasoning/tools nodes and connectors.
+- Replaced the TraceNest symbol with a digital asset-passport scene: dimensional QR-inspired cube, orbital data paths, status labels and data points.
+- Added `project-scenes.js` to apply subtle pointer parallax to each scene using requestAnimationFrame.
+- Added `project-scenes.css` for scene layers, depth, ambient lighting and low-amplitude animations.
+- Registered the new JavaScript and CSS modules in their entry points.
+- Added reduced-motion overrides and kept all project information and links outside the decorative scene layer.
+
+### Implementation note
+These are illustrative interface visualizations, not functional representations of the internal LISA or TraceNest architecture. They do not claim that the concepts shown are deployed features.
+
 ## Documentation standard
 
 For each future phase:
