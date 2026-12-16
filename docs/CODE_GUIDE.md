@@ -107,6 +107,14 @@ Defines global color, typography, layout, easing and shadow variables under `:ro
 - Pointer-following light layer.
 - Decorative orbital, breathing and floating keyframes.
 
+### `assets/css/project-scenes.css`
+- **Scene layer:** establishes the independent 3D transform layer inside each project visual.
+- **LISA environment:** styles the AI core, orbital rings, system nodes and connecting paths.
+- **TraceNest environment:** styles the asset-passport cube, data orbits, labels and data points.
+- **Ambient motion:** animates orbital paths and gently floating cores.
+- **Responsive sizing:** adjusts labels and orbit dimensions for narrow screens.
+- **Reduced-motion fallback:** disables decorative scene animations and transitions when requested.
+
 ### `assets/css/responsive.css`
 - Tablet spacing and grid changes.
 - Mobile navigation, single-column cards and section layout.
