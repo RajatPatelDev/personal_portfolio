@@ -12,21 +12,22 @@ index.html
   │     ├── header.css
   │     ├── hero.css
   │     ├── sections.css
+  │     ├── cards.css
   │     ├── project-scenes.css
-│     ├── cards.css
   │     └── responsive.css
   └── assets/js/main.js
         ├── navigation.js
         ├── card-interactions.js
         ├── scroll-effects.js
-        └── hero-scene.js
+        ├── hero-scene.js
+        └── project-scenes.js
 ```
 
 ## Runtime flow
 
 1. The browser parses `index.html` and loads the CSS entry point.
 2. The module script loads `main.js`.
-3. `main.js` initializes navigation, card interactions, scroll effects and the Three.js hero.
+3. `main.js` initializes navigation, card interactions, scroll effects, the hero scene and project scenes.
 4. Each feature module checks whether its required elements and browser capabilities exist before attaching behavior.
 5. CSS keeps the page layout and content present; JavaScript adds progressive enhancements.
 
@@ -48,7 +49,7 @@ Uses IntersectionObserver to reveal content as it enters the viewport. It also u
 Dynamically imports Three.js and builds the hero scene: wireframe polyhedra, orbital rings, particles and lighting. Pointer/touch input changes the scene's rotation and camera parallax. Rendering pauses when the canvas is off-screen or the document is hidden. Resources are released on page hide. A CSS fallback remains if the module cannot load.
 
 ### project-scenes.js
-Adds pointer-driven parallax to the decorative visual layers inside project cards marked with `data-project-scene`. It only changes CSS custom properties on the scene layer, uses requestAnimationFrame to coalesce pointer events, and skips initialization for reduced-motion preferences. It does not control project content or links.
+Adds pointer-driven parallax to the decorative visual layers inside project visuals marked with `data-project-scene`. It only changes CSS custom properties on the inner scene layer, uses requestAnimationFrame to coalesce pointer events, and skips initialization for reduced-motion preferences. It does not control project content or links.
 
 ## CSS responsibilities
 
@@ -61,15 +62,14 @@ Adds pointer-driven parallax to the decorative visual layers inside project card
 | hero.css | Hero layout, canvas layering, typography, actions and scroll cue. |
 | sections.css | Section layout, text hierarchy, grids, reveal transitions and layout correction. |
 | cards.css | Skill, project and experience cards, 3D depth, lighting and card animations. |
-| project-scenes.css | Dedicated layered 3D visuals for LISA and TraceNest. || cards.css | Skill, project and experience cards, 3D depth, lighting and project animations. |
-| project-scenes.css | Dedicated layered 3D visuals for LISA and TraceNest. |
+| project-scenes.css | Dedicated layered 3D visuals and motion for LISA and TraceNest. |
 | responsive.css | Tablet/mobile layout and reduced-motion overrides. |
 
 ## Design and implementation principles
 
 - Keep each module focused on one responsibility.
-- Avoid making the 3D scene responsible for content or navigation.
+- Keep decorative scene interactions separate from project content and navigation.
 - Prefer CSS for presentation and JavaScript only for interaction/state.
 - Use feature detection and graceful fallbacks.
 - Respect `prefers-reduced-motion`.
-- Keep external dependencies limited; Three.js is dynamically loaded only for the hero enhancement.
+- Keep external dependencies limited; Three.js is dynamically loaded only for the hero enhancement. Project-card scenes use CSS 3D transforms and do not create another WebGL renderer.
