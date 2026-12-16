@@ -48,6 +48,9 @@ Uses IntersectionObserver to reveal content as it enters the viewport. It also u
 ### hero-scene.js
 Dynamically imports Three.js and builds the hero scene: wireframe polyhedra, orbital rings, particles and lighting. Pointer/touch input changes the scene's rotation and camera parallax. A ResizeObserver tracks the canvas container. Rendering pauses when the canvas is off-screen or the document is hidden. Input listeners, observers, geometries, materials and renderer resources are released on page hide. A CSS fallback remains if the module cannot load.
 
+### contact-form.js
+Handles contact form validation and asynchronous submission to a hosted Formspree endpoint. The endpoint remains a setup placeholder until the owner creates a Formspree form and inserts its form ID. No email credentials or private API keys are exposed in the static site.
+
 ### project-scenes.js
 Adds pointer-driven parallax to the decorative visual layers inside project visuals marked with `data-project-scene`. It only changes CSS custom properties on the inner scene layer, uses requestAnimationFrame to coalesce pointer events, and skips initialization for reduced-motion preferences. It does not control project content or links.
 
