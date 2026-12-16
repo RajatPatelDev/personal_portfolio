@@ -46,6 +46,9 @@ Uses IntersectionObserver to reveal content as it enters the viewport. It also u
 ### hero-scene.js
 Dynamically imports Three.js and builds the hero scene: wireframe polyhedra, orbital rings, particles and lighting. Pointer/touch input changes the scene's rotation and camera parallax. Rendering pauses when the canvas is off-screen or the document is hidden. Resources are released on page hide. A CSS fallback remains if the module cannot load.
 
+### project-scenes.js
+Adds pointer-driven parallax to the decorative visual layers inside project cards marked with `data-project-scene`. It only changes CSS custom properties on the scene layer, uses requestAnimationFrame to coalesce pointer events, and skips initialization for reduced-motion preferences. It does not control project content or links.
+
 ## CSS responsibilities
 
 | File | Responsibility |
