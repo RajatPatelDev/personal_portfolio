@@ -8,6 +8,7 @@ A responsive, single-page portfolio for IT infrastructure, cloud, technology int
 - **Layout correction:** Expertise and Experience section grid issue corrected.
 - **Phase 2 — Advanced interactions:** implemented in source, including scroll reveals, active navigation, pointer-lit 3D cards and animated project visuals.
 - **Phase 3 — Interactive 3D project environments:** added distinct LISA and TraceNest visual scenes with pointer-responsive parallax, CSS 3D depth and reduced-motion support.
+- **Phase 4 — Performance and lifecycle polish:** removed persistent compositor hints from inactive cards, added container-based hero resizing, improved reduced-motion fallback and cleaned up event listeners, observers and WebGL resources.
 - **Documentation pass:** project overview, development log, architecture, code guide and UI/UX guide added. Source files now include section-level explanatory comments.
 - **Preview deployment:** do not treat as live until the GitHub Actions preview workflow succeeds and the resulting URL is verified.
 
