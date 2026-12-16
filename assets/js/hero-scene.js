@@ -5,7 +5,11 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").match
 /** Build and animate the interactive Three.js scene behind the hero content. */
 export async function initHeroScene() {
   const canvas = document.querySelector("#hero-canvas");
-  if (!canvas || reduceMotion) return;
+  if (!canvas) return;
+  if (reduceMotion) {
+    canvas.classList.add("is-fallback");
+    return;
+  }
 
   let renderer;
   let animationFrame = 0;
@@ -102,7 +106,8 @@ export async function initHeroScene() {
     };
     const resetPointer = () => { targetX = 0; targetY = 0; };
 
-    window.addEventListener("resize", resize, { passive: true });
+    const resizeObserver = new ResizeObserver(resize);
+    resizeObserver.observe(canvas);
     window.addEventListener("pointermove", onPointerMove, { passive: true });
     canvas.addEventListener("touchmove", onTouchMove, { passive: true });
     canvas.addEventListener("pointerleave", resetPointer);
@@ -154,15 +159,25 @@ export async function initHeroScene() {
       animationFrame = 0;
     }
 
-    document.addEventListener("visibilitychange", () => document.hidden ? stop() : start());
+    const onVisibilityChange = () => document.hidden ? stop() : start();
+    document.addEventListener("visibilitychange", onVisibilityChange);
     start();
 
     // Resource cleanup: stop animation and release WebGL/geometry resources when leaving the page.
     window.addEventListener("pagehide", () => {
       stop();
       observer.disconnect();
+      resizeObserver.disconnect();
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+      window.removeEventListener("pointermove", onPointerMove);
+      canvas.removeEventListener("touchmove", onTouchMove);
+      canvas.removeEventListener("pointerleave", resetPointer);
+      scene.traverse((child) => {
+        child.geometry?.dispose();
+        if (Array.isArray(child.material)) child.material.forEach((material) => material.dispose());
+        else child.material?.dispose();
+      });
       renderer?.dispose();
-      particleGeometry.dispose();
     }, { once: true });
   // Graceful fallback: keep CSS hero decoration available if Three.js or WebGL fails.
   } catch (error) {
