@@ -7,6 +7,7 @@ A responsive, single-page portfolio for IT infrastructure, cloud, technology int
 - **Phase 1 — 3D redesign foundation:** complete on this development branch.
 - **Layout correction:** Expertise and Experience section grid issue corrected.
 - **Phase 2 — Advanced interactions:** implemented in source, including scroll reveals, active navigation, pointer-lit 3D cards and animated project visuals.
+- **Phase 3 — Interactive 3D project environments:** added distinct LISA and TraceNest visual scenes with pointer-responsive parallax, CSS 3D depth and reduced-motion support.
 - **Documentation pass:** project overview, development log, architecture, code guide and UI/UX guide added. Source files now include section-level explanatory comments.
 - **Preview deployment:** do not treat as live until the GitHub Actions preview workflow succeeds and the resulting URL is verified.
 
@@ -68,6 +69,7 @@ Start here when exploring the project:
 - `card-interactions.js`: pointer-based 3D tilt and local pointer lighting.
 - `scroll-effects.js`: reveal animations and header reading-progress indicator.
 - `hero-scene.js`: Three.js geometry, particles, lighting, pointer/touch parallax, render lifecycle and fallback.
+- `project-scenes.js`: lightweight pointer parallax for the LISA and TraceNest project visual layers.
 
 ## CSS modules
 
@@ -76,7 +78,8 @@ Start here when exploring the project:
 - `header.css`: sticky header, navigation and reading progress.
 - `hero.css`: hero layout, canvas layers and hero typography.
 - `sections.css`: section grids, headings, spacing and reveal transitions.
-- `cards.css`: skill, project and experience cards, 3D lighting and animations.
+- `cards.css`: skill, project and experience cards, 3D lighting and card animations.
+- `project-scenes.css`: layered 3D visual environments for LISA and TraceNest.
 - `responsive.css`: tablet/mobile layout and reduced-motion overrides.
 - `main.css`: imports all CSS modules in cascade order.
 
