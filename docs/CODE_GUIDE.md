@@ -47,6 +47,14 @@ This guide explains what each source file and its major code sections do. Keep i
 - **Reading progress:** calculates page scroll progress and writes it to the header custom property.
 - **Scroll scheduling:** uses requestAnimationFrame and passive listeners to limit work during scrolling.
 
+### `assets/js/contact-form.js`
+- **Endpoint configuration:** holds the public Formspree form endpoint placeholder; replace it with the form ID from the owner's Formspree dashboard.
+- **Form lookup:** finds the contact form and its accessible status message.
+- **Validation:** relies on native required, email, and length constraints before submission.
+- **Submission:** sends `FormData` to Formspree using fetch and requests a JSON response.
+- **Feedback:** announces success or failure through the live status region and resets the form only after a successful response.
+- **Spam mitigation:** pairs with the visually hidden honeypot field in the HTML.
+
 ### `assets/js/project-scenes.js`
 - **Motion preference:** skips scene interaction when reduced motion is requested.
 - **Scene discovery:** selects only project visuals explicitly marked with `data-project-scene`.
