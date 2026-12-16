@@ -1,0 +1,109 @@
+# Code Guide
+
+This guide explains what each source file and its major code sections do. Keep it synchronized with code changes.
+
+## HTML
+
+### `index.html`
+- **Document metadata:** character encoding, viewport, theme color, SEO description and social sharing metadata.
+- **Font and asset loading:** loads Manrope, DM Mono, the CSS entry point and JavaScript module entry point.
+- **Ambient background:** decorative background glows that do not participate in interaction.
+- **Site header:** brand, accessible mobile-menu button and primary navigation.
+- **Hero section:** introductory copy, Three.js canvas, primary calls to action and scroll cue.
+- **About section:** short professional introduction and learning direction.
+- **Technical expertise section:** four skill-category cards.
+- **Selected projects section:** LISA and TraceNest project summaries, technologies and verified link/status presentation.
+- **Experience section:** current IT infrastructure support experience.
+- **Contact section:** closing message and GitHub contact action.
+- **Footer:** brand, copyright year placeholder and back-to-top link.
+
+## JavaScript
+
+### `assets/js/main.js`
+- **Imports:** brings in each independent feature initializer.
+- **Footer year:** writes the current year into the footer.
+- **Application initialization:** starts navigation, card interactions, scroll effects and the hero scene.
+
+### `assets/js/navigation.js`
+- **Section registry:** lists the page sections that can activate a navigation link.
+- **Element lookup and guard:** finds the menu button and navigation container.
+- **Menu state:** synchronizes the mobile menu class and accessible ARIA attributes.
+- **Menu events:** toggles the menu, closes it after link selection and supports Escape.
+- **Active-section observer:** watches page sections and marks the corresponding navigation link with `aria-current="location"`.
+
+### `assets/js/card-interactions.js`
+- **Capability checks:** respects reduced-motion and fine-pointer preferences.
+- **Card selection:** finds elements marked with `data-tilt`.
+- **Pointer painting:** converts pointer position into normalized coordinates and perspective rotation.
+- **Frame scheduling:** uses requestAnimationFrame to coalesce pointer updates.
+- **Reset behavior:** removes transforms and lighting state when the pointer leaves or is cancelled.
+
+### `assets/js/scroll-effects.js`
+- **Motion preference:** checks whether the visitor requests reduced motion.
+- **Reveal target selection:** identifies labels, section content, cards and contact content.
+- **Intersection observer:** adds the visible state once each target enters the viewport.
+- **Stagger timing:** adds a small delay to skill and project cards.
+- **Reading progress:** calculates page scroll progress and writes it to the header custom property.
+- **Scroll scheduling:** uses requestAnimationFrame and passive listeners to limit work during scrolling.
+
+### `assets/js/hero-scene.js`
+- **Dependency and preference setup:** identifies the Three.js module URL and reduced-motion preference.
+- **Canvas and renderer setup:** checks the hero canvas and configures a low-power transparent WebGL renderer.
+- **Core geometry:** creates outer and inner wireframe icosahedra.
+- **Orbital system:** creates two torus rings around the central geometry.
+- **Particle field:** creates a lightweight point cloud for depth.
+- **Lighting:** adds ambient, warm and cool point lights.
+- **Responsive resize:** adjusts renderer size, camera aspect and object scale.
+- **Pointer/touch input:** maps input coordinates to target parallax values.
+- **Visibility observer:** pauses rendering while the canvas is outside the viewport.
+- **Animation loop:** eases pointer movement and rotates scene objects before rendering.
+- **Lifecycle cleanup:** stops animation and disposes renderer/geometry on page hide.
+- **Fallback handling:** logs a warning and retains CSS decoration if Three.js cannot load.
+
+## CSS
+
+### `assets/css/main.css`
+Imports the CSS modules in cascade order. Add new CSS modules here rather than linking each one separately in HTML.
+
+### `assets/css/tokens.css`
+Defines global color, typography, layout, easing and shadow variables under `:root`.
+
+### `assets/css/base.css`
+- Reset and box sizing.
+- Page defaults, smooth scrolling and selection color.
+- Ambient background decorations and shared section container.
+- Shared typography, buttons, tags, links and keyboard focus styling.
+
+### `assets/css/header.css`
+- Sticky blurred header and brand.
+- Desktop navigation and mobile-menu button base styles.
+- Active navigation link styling.
+- Scroll-progress line and scrolled-header background.
+
+### `assets/css/hero.css`
+- Hero sizing and centered content layout.
+- Three.js canvas and CSS background layers.
+- Intro typography, actions, location note and scroll cue.
+
+### `assets/css/sections.css`
+- Shared section label/content grid.
+- About and project heading/copy layout.
+- Expertise and experience inner-shell grid correction.
+- Scroll-reveal transition states.
+
+### `assets/css/cards.css`
+- Expertise, project and experience card foundations.
+- Skill-card layout and technology tags.
+- Project visual scenes for LISA and TraceNest.
+- Experience card layout.
+- Pointer-following light layer.
+- Decorative orbital, breathing and floating keyframes.
+
+### `assets/css/responsive.css`
+- Tablet spacing and grid changes.
+- Mobile navigation, single-column cards and section layout.
+- Reduced-motion overrides for transitions and decorative animations.
+
+## Commenting convention
+
+Use short comments to label logical blocks, not to repeat every CSS property or JavaScript statement. Explain *why* a non-obvious calculation or browser API is used. Update this guide when a module's responsibility changes.
