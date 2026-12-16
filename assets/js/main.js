@@ -6,6 +6,7 @@ import { initNavigation } from "./navigation.js";
 import { initCardInteractions } from "./card-interactions.js";
 import { initHeroScene } from "./hero-scene.js";
 import { initScrollEffects } from "./scroll-effects.js";
+import { initProjectScenes } from "./project-scenes.js";
 
 // Footer utility: keep the copyright year current without manual edits.
 const year = document.querySelector("#year");
@@ -16,3 +17,4 @@ initNavigation();
 initCardInteractions();
 initScrollEffects();
 initHeroScene();
+initProjectScenes();
