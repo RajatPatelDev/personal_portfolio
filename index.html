@@ -12,8 +12,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <script type="module" src="script.js"></script>
+  <link rel="stylesheet" href="assets/css/main.css">
+  <script type="module" src="assets/js/main.js"></script>
 </head>
 <body>
   <div class="ambient ambient-one" aria-hidden="true"></div>
@@ -29,7 +29,7 @@
 
   <main>
     <section class="hero" id="home">
-      <canvas id="hero-canvas" aria-hidden="true"></canvas>
+      <canvas id="hero-canvas" aria-hidden="true"></canvas><div class="hero-glow" aria-hidden="true"></div>
       <div class="hero-grid" aria-hidden="true"></div>
       <div class="hero-content">
         <p class="eyebrow"><span class="pulse"></span> IT INFRASTRUCTURE · CLOUD · SOFTWARE</p>
@@ -52,13 +52,13 @@
       </div>
     </section>
 
-    <section class="section expertise-section" id="expertise">
+    <section class="section expertise-section" id="expertise" aria-labelledby="expertise-title">
       <div class="section-shell">
         <div class="section-label"><span>02</span> TECHNICAL EXPERTISE</div>
         <div class="section-main">
-          <div class="section-heading"><h2>A growing <span class="muted">toolkit.</span></h2><p>Skills shaped by hands-on support experience, labs and continuous learning.</p></div>
+          <div class="section-heading"><div class="section-heading-copy"><h2 id="expertise-title">A growing <span class="muted">toolkit.</span></h2><p>Skills shaped by hands-on support experience, labs and continuous learning.</p></div>
           <div class="expertise-grid">
-            <article class="expertise-card"><span class="card-number">01</span><span class="card-symbol">⌘</span><h3>IT Infrastructure</h3><p>Endpoint support, Windows environments, device management and enterprise troubleshooting.</p><div class="tags"><span>Windows</span><span>Intune</span><span>Active Directory</span><span>SCCM</span></div></article>
+            <article class="expertise-card tilt-card" data-tilt><span class="card-number">01</span><span class="card-symbol">⌘</span><h3>IT Infrastructure</h3><p>Endpoint support, Windows environments, device management and enterprise troubleshooting.</p><div class="tags"><span>Windows</span><span>Intune</span><span>Active Directory</span><span>SCCM</span></div></article>
             <article class="expertise-card"><span class="card-number">02</span><span class="card-symbol">⌁</span><h3>Networking & Linux</h3><p>Network fundamentals, routing and switching concepts, Linux administration and server labs.</p><div class="tags"><span>TCP/IP</span><span>Cisco</span><span>Linux</span><span>DNS / DHCP</span></div></article>
             <article class="expertise-card"><span class="card-number">03</span><span class="card-symbol">◇</span><h3>Cloud & DevOps</h3><p>Exploring cloud infrastructure, deployment workflows, automation and modern operations.</p><div class="tags"><span>Azure</span><span>AWS</span><span>DevOps</span><span>Git</span></div></article>
             <article class="expertise-card"><span class="card-number">04</span><span class="card-symbol">⌘</span><h3>Development & AI</h3><p>Building software projects and exploring scripting, databases, data and AI-assisted tools.</p><div class="tags"><span>Python</span><span>SQL</span><span>JavaScript</span><span>AI tools</span></div></article>
@@ -67,22 +67,22 @@
       </div>
     </section>
 
-    <section class="section projects-section section-shell" id="projects">
+    <section class="section projects-section section-shell" id="projects" aria-labelledby="projects-title">
       <div class="section-label"><span>03</span> SELECTED PROJECTS</div>
       <div class="section-main">
-        <div class="section-heading project-heading"><div><h2>Ideas into <span class="muted">execution.</span></h2><p>Experiments, tools and products I’m building or exploring.</p></div><a class="inline-link" href="https://github.com/RajatPatelDev?tab=repositories" target="_blank" rel="noopener noreferrer">All repositories ↗</a></div>
+        <div class="section-heading project-heading"><div class="section-heading-copy"><h2 id="projects-title">Ideas into <span class="muted">execution.</span></h2><p>Experiments, tools and products I’m building or exploring.</p></div><a class="inline-link" href="https://github.com/RajatPatelDev?tab=repositories" target="_blank" rel="noopener noreferrer">All repositories ↗</a></div>
         <div class="project-grid">
-          <article class="project-card featured-project"><div class="project-visual lisa-visual"><span class="visual-orbit orbit-a"></span><span class="visual-orbit orbit-b"></span><span class="visual-core">L</span><span class="visual-caption">PERSONAL AI</span></div><div class="project-info"><div class="project-meta"><span>DESKTOP APPLICATION</span><span class="project-status">IN DEVELOPMENT</span></div><h3>LISA — Personal AI Assistant</h3><p>An evolving desktop assistant focused on contextual conversations, local-first memory and extensible AI capabilities.</p><div class="tags"><span>Python</span><span>SQLite</span><span>AI</span><span>Desktop</span></div><div class="project-actions"><a href="https://github.com/RajatPatelDev/LISA" target="_blank" rel="noopener noreferrer">Source code <span>↗</span></a><span class="demo-unavailable" aria-label="Live demo not currently available">Live demo — coming later</span></div></div></article>
-          <article class="project-card concept-project"><div class="project-visual trace-visual"><span class="trace-ring"></span><span class="trace-qr">▦</span><span class="visual-caption">ASSET PASSPORT</span></div><div class="project-info"><div class="project-meta"><span>PRODUCT CONCEPT</span><span class="project-status">EXPLORATION</span></div><h3>TraceNest</h3><p>A QR-powered asset passport concept for keeping equipment details and maintenance history accessible.</p><div class="tags"><span>Product design</span><span>QR</span><span>Asset records</span></div><div class="project-actions"><span class="demo-unavailable">Demo link will be added when deployed</span></div></div></article>
+          <article class="project-card featured-project tilt-card" data-tilt><div class="project-visual lisa-visual"><span class="visual-orbit orbit-a"></span><span class="visual-orbit orbit-b"></span><span class="visual-core">L</span><span class="visual-caption">PERSONAL AI</span></div><div class="project-info"><div class="project-meta"><span>DESKTOP APPLICATION</span><span class="project-status">IN DEVELOPMENT</span></div><h3>LISA — Personal AI Assistant</h3><p>An evolving desktop assistant focused on contextual conversations, local-first memory and extensible AI capabilities.</p><div class="tags"><span>Python</span><span>SQLite</span><span>AI</span><span>Desktop</span></div><div class="project-actions"><a href="https://github.com/RajatPatelDev/LISA" target="_blank" rel="noopener noreferrer">Source code <span>↗</span></a><span class="demo-unavailable" aria-label="Live demo not currently available">Live demo — coming later</span></div></div></article>
+          <article class="project-card concept-project tilt-card" data-tilt><div class="project-visual trace-visual"><span class="trace-ring"></span><span class="trace-qr">▦</span><span class="visual-caption">ASSET PASSPORT</span></div><div class="project-info"><div class="project-meta"><span>PRODUCT CONCEPT</span><span class="project-status">EXPLORATION</span></div><h3>TraceNest</h3><p>A QR-powered asset passport concept for keeping equipment details and maintenance history accessible.</p><div class="tags"><span>Product design</span><span>QR</span><span>Asset records</span></div><div class="project-actions"><span class="demo-unavailable">Demo link will be added when deployed</span></div></div></article>
         </div>
         <p class="project-note">Project descriptions reflect current concepts and development status. Live demo links will be added when a project is publicly deployed.</p>
       </div>
     </section>
 
-    <section class="section experience-section" id="experience">
+    <section class="section experience-section" id="experience" aria-labelledby="experience-title">
       <div class="section-shell">
         <div class="section-label"><span>04</span> EXPERIENCE</div>
-        <div class="section-main"><h2>Learning through <span class="muted">real work.</span></h2><div class="experience-card"><div class="experience-marker"></div><div><p class="eyebrow">IT INFRASTRUCTURE SUPPORT</p><h3>Wipro</h3><p>Working in infrastructure support, helping maintain end-user systems and troubleshoot workplace technology. Building hands-on experience with endpoint management, Windows devices and enterprise IT operations.</p></div><span class="current-label">CURRENT ROLE</span></div></div>
+        <div class="section-main"><h2 id="experience-title">Learning through <span class="muted">real work.</span></h2><div class="experience-card tilt-card" data-tilt><div class="experience-marker"></div><div><p class="eyebrow">IT INFRASTRUCTURE SUPPORT</p><h3>Wipro</h3><p>Working in infrastructure support, helping maintain end-user systems and troubleshoot workplace technology. Building hands-on experience with endpoint management, Windows devices and enterprise IT operations.</p></div><span class="current-label">CURRENT ROLE</span></div></div>
       </div>
     </section>
 
