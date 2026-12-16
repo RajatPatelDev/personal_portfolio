@@ -1,6 +1,8 @@
+// Capability checks: do not apply pointer-driven motion when the visitor requests less motion.
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
+/** Add lightweight pointer tilt and local highlight to cards marked with data-tilt. */
 export function initCardInteractions() {
   const cards = document.querySelectorAll("[data-tilt]");
   if (reduceMotion || !finePointer || !cards.length) return;
@@ -11,6 +13,7 @@ export function initCardInteractions() {
     let pointerX = 0;
     let pointerY = 0;
 
+    // Render update: translate normalized pointer coordinates into a subtle 3D tilt.
     const paint = () => {
       frame = 0;
       const x = pointerX;
@@ -24,6 +27,7 @@ export function initCardInteractions() {
       card.classList.add("is-tilting");
     };
 
+    // Pointer input: cache card bounds and schedule at most one visual update per frame.
     const handleMove = (event) => {
       bounds ??= card.getBoundingClientRect();
       pointerX = Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width));
@@ -31,6 +35,7 @@ export function initCardInteractions() {
       if (!frame) frame = requestAnimationFrame(paint);
     };
 
+    // Interaction cleanup: restore the neutral card state when the pointer leaves.
     const reset = () => {
       bounds = undefined;
       if (frame) cancelAnimationFrame(frame);
