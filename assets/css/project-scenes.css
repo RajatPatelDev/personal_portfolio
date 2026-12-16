@@ -1,0 +1,38 @@
+/* Project scene environments: layered CSS 3D diagrams for LISA and TraceNest.
+   The scenes are decorative enhancements; project titles and links remain in normal document flow. */
+.project-scene-layer{position:absolute;inset:0;display:grid;place-items:center;transform-style:preserve-3d;transform:perspective(900px) rotateX(var(--scene-rotate-x,0deg)) rotateY(var(--scene-rotate-y,0deg));transition:transform .28s ease-out;will-change:transform}
+.project-scene-layer::before{position:absolute;width:190px;height:190px;border:1px solid rgba(203,182,139,.1);border-radius:50%;content:"";transform:translateZ(-35px)}
+.lisa-scene{--scene-glow:rgba(203,182,139,.18)}
+.lisa-core{position:relative;z-index:3;width:70px;height:70px;display:grid;place-items:center;border:1px solid rgba(229,212,173,.85);border-radius:22px;background:linear-gradient(145deg,#e2d3b1,#7d8975);box-shadow:0 0 35px var(--scene-glow),0 18px 40px rgba(0,0,0,.4);color:#171a14;font:30px var(--mono);transform:translateZ(62px);animation:scene-core-hover 5s ease-in-out infinite}
+.lisa-core i{position:absolute;right:-5px;top:-5px;width:10px;height:10px;border:2px solid #182019;border-radius:50%;background:#cbd9ad;box-shadow:0 0 12px #cbd9ad}
+.lisa-orbit{position:absolute;border:1px solid rgba(203,182,139,.38);border-radius:50%;transform-style:preserve-3d}
+.lisa-orbit-one{width:225px;height:88px;transform:rotate(-22deg) translateZ(28px);animation:scene-orbit-a 18s linear infinite}
+.lisa-orbit-two{width:165px;height:165px;border-style:dashed;transform:rotateX(64deg) translateZ(8px);animation:scene-orbit-b 25s linear infinite}
+.lisa-orbit-three{width:260px;height:120px;border-color:rgba(145,163,148,.2);transform:rotate(48deg) translateZ(-22px)}
+.lisa-node,.trace-data{position:absolute;z-index:4;padding:5px 8px;border:1px solid rgba(203,182,139,.28);background:rgba(13,18,15,.88);color:#d8c69e;font:7px var(--mono);letter-spacing:1px;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.lisa-node-one{top:25%;left:17%;transform:translateZ(34px)}
+.lisa-node-two{top:23%;right:15%;transform:translateZ(24px)}
+.lisa-node-three{bottom:19%;left:43%;transform:translateZ(42px)}
+.lisa-connector{position:absolute;z-index:1;width:110px;height:1px;background:linear-gradient(90deg,transparent,rgba(203,182,139,.65),transparent);transform-origin:left center}
+.lisa-connector-one{top:38%;left:27%;rotate:25deg}
+.lisa-connector-two{top:40%;right:23%;rotate:150deg}
+.trace-scene{--scene-glow:rgba(203,182,139,.16)}
+.trace-orbit{position:absolute;width:190px;height:190px;border:1px solid rgba(203,182,139,.32);border-radius:50%;transform-style:preserve-3d}
+.trace-orbit-one{transform:rotateX(68deg) rotateZ(-24deg) translateZ(8px);animation:scene-orbit-a 22s linear infinite}
+.trace-orbit-two{width:240px;height:110px;border-style:dashed;transform:rotateY(62deg) rotateZ(18deg);animation:scene-orbit-b 28s linear infinite reverse}
+.trace-cube{position:relative;z-index:3;width:76px;height:76px;display:grid;place-items:center;border:1px solid rgba(229,212,173,.8);border-radius:15px;background:linear-gradient(145deg,#d8c69e,#697668);box-shadow:0 0 38px var(--scene-glow),0 18px 40px rgba(0,0,0,.4);color:#172019;transform:translateZ(58px) rotate(-8deg);animation:scene-core-hover 6s ease-in-out infinite}
+.trace-cube-face{font-size:42px;line-height:1;text-shadow:0 1px rgba(255,255,255,.3)}
+.trace-cube-side{position:absolute;inset:-7px -7px 7px 7px;border:1px solid rgba(203,182,139,.3);border-radius:15px;transform:translateZ(-12px)}
+.trace-data-one{top:24%;left:17%;transform:translateZ(30px)}
+.trace-data-two{top:25%;right:15%;transform:translateZ(24px)}
+.trace-data-three{bottom:19%;left:42%;transform:translateZ(40px)}
+.trace-point{position:absolute;z-index:2;width:7px;height:7px;border-radius:50%;background:#d9c69a;box-shadow:0 0 13px rgba(217,198,154,.8)}
+.trace-point-one{top:35%;left:31%;transform:translateZ(45px)}
+.trace-point-two{top:38%;right:29%;transform:translateZ(36px)}
+.trace-point-three{bottom:28%;right:35%;transform:translateZ(50px)}
+.project-visual[data-project-scene]:hover .lisa-core,.project-visual[data-project-scene]:hover .trace-cube{box-shadow:0 0 48px var(--scene-glow),0 22px 48px rgba(0,0,0,.48)}
+@keyframes scene-orbit-a{from{rotate:0deg}to{rotate:360deg}}
+@keyframes scene-orbit-b{from{rotate:0deg}to{rotate:-360deg}}
+@keyframes scene-core-hover{0%,100%{translate:0 0}50%{translate:0 -7px}}
+@media(max-width:680px){.lisa-node,.trace-data{font-size:6px;padding:4px 6px}.lisa-orbit-one{width:190px}.lisa-orbit-three{width:220px}.trace-orbit-two{width:205px}}
+@media(prefers-reduced-motion:reduce){.project-scene-layer,.lisa-orbit-one,.lisa-orbit-two,.trace-orbit-one,.trace-orbit-two,.lisa-core,.trace-cube{animation:none!important;transition:none!important}}
