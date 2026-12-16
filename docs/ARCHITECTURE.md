@@ -12,7 +12,8 @@ index.html
   │     ├── header.css
   │     ├── hero.css
   │     ├── sections.css
-  │     ├── cards.css
+  │     ├── project-scenes.css
+│     ├── cards.css
   │     └── responsive.css
   └── assets/js/main.js
         ├── navigation.js
