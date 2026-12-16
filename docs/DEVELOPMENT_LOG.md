@@ -58,6 +58,25 @@ This document records meaningful design and implementation changes on the `redes
 ### Implementation note
 These are illustrative interface visualizations, not functional representations of the internal LISA or TraceNest architecture. They do not claim that the concepts shown are deployed features.
 
+## Phase 4 — Performance and lifecycle polish
+
+### Goals
+- Reduce unnecessary compositor work on inactive cards.
+- Make the hero canvas respond to its own container size.
+- Ensure event listeners, observers and GPU resources are released when the page is left.
+- Keep a visible CSS fallback when reduced motion is enabled.
+
+### Changes
+- Removed persistent `will-change: transform` from every card; enable it only while a card is actively tilted and clear it on pointer exit.
+- Replaced the hero's global window resize handler with a `ResizeObserver` watching the canvas container.
+- Added explicit reduced-motion fallback activation for the hero canvas.
+- Added cleanup for visibility, pointer and touch listeners, resize/intersection observers, and all scene geometries/materials during page-hide cleanup.
+
+### Verification still required
+- Test on real desktop and mobile browsers, including touch interaction and reduced-motion settings.
+- Confirm the GitHub Pages preview workflow with a successful Actions run; source commits alone do not confirm deployment.
+- Inspect browser console and performance while scrolling and interacting with the hero and project cards.
+
 ## Documentation standard
 
 For each future phase:
