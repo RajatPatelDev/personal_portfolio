@@ -1,6 +1,8 @@
+// Dependency configuration: load Three.js on demand so the static page stays lightweight.
 const THREE_URL = "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js";
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+/** Build and animate the interactive Three.js scene behind the hero content. */
 export async function initHeroScene() {
   const canvas = document.querySelector("#hero-canvas");
   if (!canvas || reduceMotion) return;
@@ -14,6 +16,7 @@ export async function initHeroScene() {
   let targetY = 0;
 
   try {
+    // Renderer and camera: attach a transparent, capped-pixel-ratio WebGL scene to the hero canvas.
     const THREE = await import(THREE_URL);
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
@@ -26,6 +29,7 @@ export async function initHeroScene() {
     const object = new THREE.Group();
     scene.add(object);
 
+    // Core geometry: layered wireframe polyhedra form the central 3D object.
     const outer = new THREE.Mesh(
       new THREE.IcosahedronGeometry(1.42, 2),
       new THREE.MeshStandardMaterial({ color: 0xc4ad7d, metalness: 0.82, roughness: 0.3, wireframe: true, transparent: true, opacity: 0.34 })
@@ -38,6 +42,7 @@ export async function initHeroScene() {
     );
     object.add(inner);
 
+    // Orbital system: thin torus meshes create the rotating rings around the core.
     const rings = new THREE.Group();
     [2.02, 2.22].forEach((radius, index) => {
       const ring = new THREE.Mesh(
@@ -49,6 +54,7 @@ export async function initHeroScene() {
     });
     object.add(rings);
 
+    // Particle field: small points add depth without using heavy textures.
     const particleCount = 220;
     const positions = new Float32Array(particleCount * 3);
     for (let i = 0; i < particleCount; i++) {
@@ -64,6 +70,7 @@ export async function initHeroScene() {
     );
     scene.add(particles);
 
+    // Lighting: soft ambient fill plus warm and cool point lights define the metallic palette.
     scene.add(new THREE.AmbientLight(0xffffff, 1.35));
     const warmLight = new THREE.PointLight(0xe6d3a8, 20, 12);
     warmLight.position.set(3, 2.5, 4);
@@ -72,6 +79,7 @@ export async function initHeroScene() {
     coolLight.position.set(-3, -2, 2);
     scene.add(coolLight);
 
+    // Responsive sizing: update drawing dimensions, camera aspect and scene scale.
     const resize = () => {
       const { width, height } = canvas.getBoundingClientRect();
       if (!width || !height) return;
@@ -81,6 +89,7 @@ export async function initHeroScene() {
       object.scale.setScalar(width < 650 ? 0.68 : width < 1000 ? 0.84 : 1);
     };
 
+    // Input mapping: convert pointer/touch position into eased camera and object parallax targets.
     const updatePointer = (clientX, clientY) => {
       targetX = (clientX / window.innerWidth - 0.5) * 0.9;
       targetY = (clientY / window.innerHeight - 0.5) * 0.55;
@@ -99,6 +108,7 @@ export async function initHeroScene() {
     canvas.addEventListener("pointerleave", resetPointer);
     resize();
 
+    // Visibility lifecycle: pause rendering when the hero canvas is outside the viewport.
     const observer = new IntersectionObserver(([entry]) => {
       isVisible = entry.isIntersecting;
       if (isVisible) start();
@@ -107,6 +117,7 @@ export async function initHeroScene() {
     observer.observe(canvas);
 
     let lastFrame = 0;
+    // Animation loop: ease input, rotate geometry and render at a capped update cadence.
     const render = (time) => {
       animationFrame = 0;
       if (!isVisible || document.hidden) return;
@@ -134,6 +145,7 @@ export async function initHeroScene() {
       animationFrame = requestAnimationFrame(render);
     };
 
+    // Animation controls: prevent duplicate frames and stop work when the page is hidden.
     function start() {
       if (!animationFrame && isVisible && !document.hidden) animationFrame = requestAnimationFrame(render);
     }
@@ -145,12 +157,14 @@ export async function initHeroScene() {
     document.addEventListener("visibilitychange", () => document.hidden ? stop() : start());
     start();
 
+    // Resource cleanup: stop animation and release WebGL/geometry resources when leaving the page.
     window.addEventListener("pagehide", () => {
       stop();
       observer.disconnect();
       renderer?.dispose();
       particleGeometry.dispose();
     }, { once: true });
+  // Graceful fallback: keep CSS hero decoration available if Three.js or WebGL fails.
   } catch (error) {
     console.warn("Three.js hero enhancement could not load. CSS fallback remains active.", error);
     canvas.classList.add("is-fallback");
