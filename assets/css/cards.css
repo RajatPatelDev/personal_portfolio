@@ -3,7 +3,7 @@
 /* Pointer-following light adds depth without changing card content layout. */
 .expertise-card::before,.project-card::before,.experience-card::before{position:absolute;z-index:0;inset:0;pointer-events:none;content:"";opacity:0;background:radial-gradient(360px circle at var(--pointer-x,50%) var(--pointer-y,50%),rgba(220,197,151,.13),transparent 48%);transition:opacity .35s ease}
 .expertise-card.is-tilting::before,.project-card.is-tilting::before,.experience-card.is-tilting::before{opacity:1}
-.expertise-card>* ,.project-card>* ,.experience-card>*{position:relative;z-index:1}
+.expertise-card>*:not(.card-number),.project-card>*,.experience-card>*{position:relative;z-index:1}
 .project-visual{isolation:isolate}
 .project-visual::before{position:absolute;z-index:0;inset:12%;border:1px solid rgba(203,182,139,.08);border-radius:50%;content:"";animation:visual-breathe 7s ease-in-out infinite}
 .orbit-a{animation:orbit-drift 18s linear infinite}
