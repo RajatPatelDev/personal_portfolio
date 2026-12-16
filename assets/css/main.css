@@ -1,3 +1,4 @@
+/* CSS entry point: import design tokens first, then foundational and component styles. */
 @import url("./tokens.css");
 @import url("./base.css");
 @import url("./header.css");
