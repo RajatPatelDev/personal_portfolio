@@ -73,7 +73,7 @@ Start here when exploring the project:
 - `scroll-effects.js`: reveal animations and header reading-progress indicator.
 - `hero-scene.js`: Three.js geometry, particles, lighting, pointer/touch parallax, render lifecycle and fallback.
 - `project-scenes.js`: lightweight pointer parallax for the LISA and TraceNest project visual layers.
-- `contact-form.js`: validates and submits visitor inquiries to the configured Formspree endpoint; replace `FORM_ID_PENDING` after creating the form.
+- `contact-form.js`: submits visitor inquiries to the deployed Contact API V1.0 endpoint through a hidden iframe; replace `DEPLOYMENT_ID` after deploying the Apps Script web app.
 
 ## CSS modules
 
