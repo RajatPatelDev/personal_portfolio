@@ -1,0 +1,69 @@
+# Architecture
+
+## High-level structure
+
+The project is a static, browser-rendered front end. HTML defines content and semantic structure, CSS owns presentation and responsive behavior, and JavaScript modules progressively enhance the experience.
+
+```text
+index.html
+  ├── assets/css/main.css
+  │     ├── tokens.css
+  │     ├── base.css
+  │     ├── header.css
+  │     ├── hero.css
+  │     ├── sections.css
+  │     ├── cards.css
+  │     └── responsive.css
+  └── assets/js/main.js
+        ├── navigation.js
+        ├── card-interactions.js
+        ├── scroll-effects.js
+        └── hero-scene.js
+```
+
+## Runtime flow
+
+1. The browser parses `index.html` and loads the CSS entry point.
+2. The module script loads `main.js`.
+3. `main.js` initializes navigation, card interactions, scroll effects and the Three.js hero.
+4. Each feature module checks whether its required elements and browser capabilities exist before attaching behavior.
+5. CSS keeps the page layout and content present; JavaScript adds progressive enhancements.
+
+## JavaScript responsibilities
+
+### main.js
+Application entry point. Imports and starts each independent feature module and updates the footer year.
+
+### navigation.js
+Controls the mobile menu, closes it after navigation or Escape, and tracks the visible page section to set `aria-current="location"` on the matching navigation link.
+
+### card-interactions.js
+Adds pointer-based perspective rotation and pointer-following light to elements marked with `data-tilt`. Uses requestAnimationFrame to avoid applying a style update for every pointer event. Disabled for reduced-motion preferences and devices without a fine hover pointer.
+
+### scroll-effects.js
+Uses IntersectionObserver to reveal content as it enters the viewport. It also updates the header's reading-progress custom property and scrolled state using a requestAnimationFrame-throttled scroll handler.
+
+### hero-scene.js
+Dynamically imports Three.js and builds the hero scene: wireframe polyhedra, orbital rings, particles and lighting. Pointer/touch input changes the scene's rotation and camera parallax. Rendering pauses when the canvas is off-screen or the document is hidden. Resources are released on page hide. A CSS fallback remains if the module cannot load.
+
+## CSS responsibilities
+
+| File | Responsibility |
+| --- | --- |
+| main.css | Imports the CSS modules in dependency order. |
+| tokens.css | Central design tokens: colors, typography, spacing, easing and shadows. |
+| base.css | Reset, document defaults, shared containers, buttons, tags and focus styles. |
+| header.css | Sticky header, brand, navigation, active state and reading progress line. |
+| hero.css | Hero layout, canvas layering, typography, actions and scroll cue. |
+| sections.css | Section layout, text hierarchy, grids, reveal transitions and layout correction. |
+| cards.css | Skill, project and experience cards, 3D depth, lighting and project animations. |
+| responsive.css | Tablet/mobile layout and reduced-motion overrides. |
+
+## Design and implementation principles
+
+- Keep each module focused on one responsibility.
+- Avoid making the 3D scene responsible for content or navigation.
+- Prefer CSS for presentation and JavaScript only for interaction/state.
+- Use feature detection and graceful fallbacks.
+- Respect `prefers-reduced-motion`.
+- Keep external dependencies limited; Three.js is dynamically loaded only for the hero enhancement.
