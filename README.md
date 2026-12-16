@@ -9,7 +9,7 @@ A responsive, single-page portfolio for IT infrastructure, cloud, technology int
 - **Phase 2 — Advanced interactions:** implemented in source, including scroll reveals, active navigation, pointer-lit 3D cards and animated project visuals.
 - **Phase 3 — Interactive 3D project environments:** added distinct LISA and TraceNest visual scenes with pointer-responsive parallax, CSS 3D depth and reduced-motion support.
 - **Phase 4 — Performance and lifecycle polish:** removed persistent compositor hints from inactive cards, added container-based hero resizing, improved reduced-motion fallback and cleaned up event listeners, observers and WebGL resources.
-- **Contact inquiry form:** added accessible name, email, topic and message fields with a Formspree integration placeholder. Email delivery remains inactive until the owner configures a Formspree endpoint.
+- **Contact API V1.0:** added a Google Apps Script backend with Google Sheets storage, Gmail notifications, server-side validation, a honeypot and per-email rate limiting. Deployment and account authorization are still required.
 - **Documentation pass:** project overview, development log, architecture, code guide and UI/UX guide added. Source files now include section-level explanatory comments.
 - **Preview deployment:** do not treat as live until the GitHub Actions preview workflow succeeds and the resulting URL is verified.
 
