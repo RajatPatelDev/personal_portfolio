@@ -1,11 +1,14 @@
+// Accessibility preference: reveal effects are skipped for reduced-motion visitors.
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+/** Initialize one-time reveal animations and the header's page-reading progress. */
 export function initScrollEffects() {
   const header = document.querySelector(".site-header");
   const revealTargets = document.querySelectorAll(
     ".section-label, .section-main, .expertise-card, .project-card, .experience-card, .contact-section > *"
   );
 
+  // Scroll reveals: IntersectionObserver activates each content block as it enters view.
   if (!reduceMotion && "IntersectionObserver" in window) {
     const revealObserver = new IntersectionObserver((entries, observer) => {
       entries.forEach((entry) => {
@@ -24,6 +27,7 @@ export function initScrollEffects() {
     });
   }
 
+  // Reading progress: update the header indicator using a frame-throttled scroll handler.
   if (!header) return;
   let scheduled = false;
 
