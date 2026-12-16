@@ -24,6 +24,7 @@ export function initCardInteractions() {
       card.style.transform = `perspective(1100px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
       card.style.setProperty("--pointer-x", `${x * 100}%`);
       card.style.setProperty("--pointer-y", `${y * 100}%`);
+      card.style.willChange = "transform";
       card.classList.add("is-tilting");
     };
 
@@ -41,6 +42,7 @@ export function initCardInteractions() {
       if (frame) cancelAnimationFrame(frame);
       frame = 0;
       card.style.transform = "";
+      card.style.willChange = "";
       card.style.setProperty("--pointer-x", "50%");
       card.style.setProperty("--pointer-y", "50%");
       card.classList.remove("is-tilting");
