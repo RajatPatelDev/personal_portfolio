@@ -7,7 +7,8 @@ A responsive, single-page portfolio with a centered cinematic hero, subtle inter
 - Deep charcoal surfaces with restrained champagne and warm-metal accents.
 - Centered hero with pointer- and touch-responsive 3D geometry.
 - Consistent full-width section layouts and responsive content grids.
-- Perspective tilt interactions on skill, project and experience cards.
+- Perspective tilt interactions with pointer-following light on skill, project and experience cards.
+- Scroll-triggered reveals and active navigation state as sections enter the viewport.
 - Reduced-motion support and a CSS-first fallback if WebGL or the Three.js CDN is unavailable.
 
 ## Project structure
@@ -37,7 +38,8 @@ personal_portfolio/
 
 - `main.js`: application entry point and module initialization.
 - `navigation.js`: accessible mobile navigation and keyboard dismissal.
-- `card-interactions.js`: pointer-based 3D tilt for cards on fine-pointer devices.
+- `card-interactions.js`: pointer-based 3D tilt and pointer-following light for cards on fine-pointer devices.
+- `scroll-effects.js`: section/card reveal animations and a lightweight page-reading progress indicator.
 - `hero-scene.js`: Three.js scene, pointer/touch parallax, responsive rendering and visibility-aware animation.
 
 ## CSS modules
