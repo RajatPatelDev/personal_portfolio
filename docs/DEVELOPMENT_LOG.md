@@ -77,6 +77,25 @@ These are illustrative interface visualizations, not functional representations 
 - Confirm the GitHub Pages preview workflow with a successful Actions run; source commits alone do not confirm deployment.
 - Inspect browser console and performance while scrolling and interacting with the hero and project cards.
 
+## Contact form — inquiry capture
+
+### Goals
+- Let visitors send a structured work or collaboration inquiry from the portfolio.
+- Keep the static GitHub Pages architecture and avoid exposing email credentials.
+- Provide accessible validation and submission feedback.
+
+### Changes
+- Replaced the GitHub-only contact call to action with name, email, topic and message fields.
+- Added a hidden honeypot field as a basic spam deterrent.
+- Added responsive styling in `assets/css/contact-form.css`.
+- Added `assets/js/contact-form.js` to submit asynchronously to Formspree and announce success/failure.
+- Registered the new modules in the CSS and JavaScript entry points.
+
+### Setup still required
+- The Formspree endpoint is intentionally a placeholder (`FORM_ID_PENDING`). Create a Formspree form, verify the destination email, then replace the placeholder in `assets/js/contact-form.js` with the issued form endpoint.
+- Until the endpoint is configured, the form displays a clear not-connected message and does not transmit visitor data.
+- Test a real submission and confirm the notification arrives before advertising the form as live.
+
 ## Documentation standard
 
 For each future phase:
