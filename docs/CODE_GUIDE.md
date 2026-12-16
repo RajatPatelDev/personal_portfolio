@@ -46,6 +46,14 @@ This guide explains what each source file and its major code sections do. Keep i
 - **Reading progress:** calculates page scroll progress and writes it to the header custom property.
 - **Scroll scheduling:** uses requestAnimationFrame and passive listeners to limit work during scrolling.
 
+### `assets/js/project-scenes.js`
+- **Motion preference:** skips scene interaction when reduced motion is requested.
+- **Scene discovery:** selects only project visuals explicitly marked with `data-project-scene`.
+- **Layer lookup:** finds the inner visual layer so pointer transforms do not affect the card's content layout.
+- **Pointer mapping:** converts the pointer position within the visual into small X/Y rotation angles.
+- **Frame scheduling:** uses requestAnimationFrame to coalesce rapid pointer events.
+- **Reset behavior:** returns the scene to its neutral orientation on pointer leave/cancel.
+
 ### `assets/js/hero-scene.js`
 - **Dependency and preference setup:** identifies the Three.js module URL and reduced-motion preference.
 - **Canvas and renderer setup:** checks the hero canvas and configures a low-power transparent WebGL renderer.
