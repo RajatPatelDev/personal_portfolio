@@ -80,6 +80,11 @@ This guide explains what each source file and its major code sections do. Keep i
 
 ## CSS
 
+### `assets/css/contact-form.css`
+- Responsive two-column contact layout that stacks on tablets and phones.
+- Styled labels, inputs, select, textarea, focus states and submission feedback.
+- Hidden honeypot field and disabled/loading submit-button state.
+
 ### `assets/css/main.css`
 Imports the CSS modules in cascade order. Add new CSS modules here rather than linking each one separately in HTML.
 
