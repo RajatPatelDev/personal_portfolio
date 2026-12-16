@@ -1,178 +1,109 @@
-// PORTFOLIO SCRIPT
-// Keep project content in this data array; the renderer builds the cards below.
-const projects = [
-  // Example:
-  // {
-  //   name: "ServiceOS",
-  //   type: "SAAS PRODUCT",
-  //   status: "IN DEVELOPMENT",
-  //   description: "A field-service platform concept for teams managing jobs, customers and operations.",
-  //   url: "https://github.com/RajatPatelDev/your-repository"
-  // }
-];
+const year = document.querySelector("#year");
+if (year) year.textContent = new Date().getFullYear();
 
-// PROJECT RENDERING
-const projectGrid = document.querySelector("#project-grid");
-const projectEmpty = document.querySelector("#project-empty");
-
-function createProjectCard(project) {
-  const card = document.createElement("a");
-  card.className = "project-card";
-  card.href = project.url;
-  card.target = "_blank";
-  card.rel = "noopener noreferrer";
-
-  const cardTop = document.createElement("div");
-  cardTop.className = "project-card-top";
-
-  const type = document.createElement("span");
-  type.className = "project-type";
-  type.textContent = project.type;
-
-  const status = document.createElement("span");
-  status.className = "project-state";
-  status.textContent = project.status;
-
-  const title = document.createElement("h3");
-  title.textContent = project.name;
-
-  const description = document.createElement("p");
-  description.textContent = project.description;
-
-  const linkLabel = document.createElement("span");
-  linkLabel.className = "project-link";
-  linkLabel.textContent = "View project ↗";
-
-  cardTop.append(type, status);
-  card.append(cardTop, title, description, linkLabel);
-
-  return card;
+// Accessible mobile navigation.
+const menuButton = document.querySelector(".menu-toggle");
+const navigation = document.querySelector("#site-nav");
+function closeMenu() {
+  navigation?.classList.remove("open");
+  menuButton?.setAttribute("aria-expanded", "false");
+  menuButton?.setAttribute("aria-label", "Open navigation");
 }
-
-function isValidProject(project) {
-  if (!project || typeof project !== "object") return false;
-
-  const requiredText = ["name", "type", "status", "description", "url"];
-  if (!requiredText.every((key) => typeof project[key] === "string" && project[key].trim())) {
-    return false;
-  }
-
-  try {
-    const url = new URL(project.url, window.location.href);
-    return url.protocol === "https:" || url.protocol === "http:";
-  } catch {
-    return false;
-  }
-}
-
-if (projectGrid && projectEmpty) {
-  const validProjects = projects.filter(isValidProject);
-  const cards = document.createDocumentFragment();
-
-  validProjects.forEach((project) => {
-    cards.append(createProjectCard(project));
-  });
-
-  projectGrid.replaceChildren(cards);
-  projectEmpty.hidden = validProjects.length > 0;
-}
-
-// FOOTER YEAR
-const yearElement = document.querySelector("#year");
-
-if (yearElement) {
-  yearElement.textContent = new Date().getFullYear();
-}
-
-// MOBILE NAVIGATION
-const menuToggle = document.querySelector(".menu-toggle");
-const nav = document.querySelector(".nav");
-
-function closeNavigation() {
-  nav?.classList.remove("open");
-  menuToggle?.setAttribute("aria-expanded", "false");
-}
-
-menuToggle?.addEventListener("click", () => {
-  const isOpen = nav?.classList.toggle("open") ?? false;
-  menuToggle.setAttribute("aria-expanded", String(isOpen));
+menuButton?.addEventListener("click", () => {
+  const open = navigation?.classList.toggle("open") ?? false;
+  menuButton.setAttribute("aria-expanded", String(open));
+  menuButton.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
 });
-
-nav?.querySelectorAll("a").forEach((link) => {
-  link.addEventListener("click", closeNavigation);
-});
-
+navigation?.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeMenu));
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") closeNavigation();
+  if (event.key === "Escape") closeMenu();
 });
 
-document.addEventListener("click", (event) => {
-  if (!nav?.classList.contains("open")) return;
-
-  const target = event.target;
-  if (!(target instanceof Node)) return;
-
-  if (!nav.contains(target) && !menuToggle?.contains(target)) {
-    closeNavigation();
-  }
-});
-
-// THEME SWITCHER
-const themeLamp = document.querySelector(".theme-pull");
-const themeColorMeta = document.querySelector('meta[name="theme-color"]');
-const themeStorageKey = "rajat-portfolio-theme";
-
-function getSavedTheme() {
+// Progressive enhancement: a restrained 3D object behind the centered hero.
+// If WebGL or the CDN is unavailable, the CSS atmosphere remains as a fallback.
+async function createHeroScene() {
+  const canvas = document.querySelector("#hero-canvas");
+  if (!canvas || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   try {
-    return localStorage.getItem(themeStorageKey) || "light";
-  } catch {
-    return "light";
+    const THREE = await import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js");
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
+    camera.position.z = 7;
+    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.6));
+    renderer.setClearColor(0x000000, 0);
+    const group = new THREE.Group();
+    scene.add(group);
+
+    const geometry = new THREE.IcosahedronGeometry(1.35, 2);
+    const material = new THREE.MeshStandardMaterial({
+      color: 0xbba77d, metalness: 0.78, roughness: 0.28,
+      wireframe: true, transparent: true, opacity: 0.34
+    });
+    const shell = new THREE.Mesh(geometry, material);
+    group.add(shell);
+
+    const inner = new THREE.Mesh(
+      new THREE.IcosahedronGeometry(0.82, 1),
+      new THREE.MeshStandardMaterial({ color: 0x87958a, metalness: 0.85, roughness: 0.3, wireframe: true, transparent: true, opacity: 0.18 })
+    );
+    group.add(inner);
+
+    const ringMaterial = new THREE.MeshBasicMaterial({ color: 0xc9b58b, transparent: true, opacity: 0.25, side: THREE.DoubleSide });
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(2.05, 0.003, 8, 160), ringMaterial);
+    ring.rotation.x = 1.12;
+    ring.rotation.y = 0.24;
+    group.add(ring);
+
+    const points = [];
+    for (let i = 0; i < 170; i++) {
+      points.push((Math.random() - 0.5) * 10, (Math.random() - 0.5) * 6, (Math.random() - 0.5) * 3);
+    }
+    const particleGeometry = new THREE.BufferGeometry();
+    particleGeometry.setAttribute("position", new THREE.Float32BufferAttribute(points, 3));
+    const particles = new THREE.Points(particleGeometry, new THREE.PointsMaterial({ color: 0xc9b58b, size: 0.012, transparent: true, opacity: 0.55 }));
+    scene.add(particles);
+    scene.add(new THREE.AmbientLight(0xffffff, 1.5));
+    const keyLight = new THREE.PointLight(0xe4d0a4, 22);
+    keyLight.position.set(3, 3, 4);
+    scene.add(keyLight);
+
+    const resize = () => {
+      const width = canvas.clientWidth || window.innerWidth;
+      const height = canvas.clientHeight || window.innerHeight;
+      renderer.setSize(width, height, false);
+      camera.aspect = width / height;
+      camera.updateProjectionMatrix();
+      const scale = width < 650 ? 0.7 : width < 1000 ? 0.86 : 1;
+      group.scale.setScalar(scale);
+    };
+    resize();
+    window.addEventListener("resize", resize, { passive: true });
+
+    let pointerX = 0;
+    let pointerY = 0;
+    window.addEventListener("pointermove", (event) => {
+      pointerX = (event.clientX / window.innerWidth - 0.5) * 0.22;
+      pointerY = (event.clientY / window.innerHeight - 0.5) * 0.16;
+    }, { passive: true });
+
+    let frame = 0;
+    const animate = () => {
+      frame = requestAnimationFrame(animate);
+      group.rotation.y += 0.0018;
+      group.rotation.x += 0.0007;
+      group.rotation.y += (pointerX - group.rotation.y * 0.04) * 0.001;
+      group.rotation.x += (pointerY - group.rotation.x * 0.04) * 0.001;
+      particles.rotation.y -= 0.00012;
+      renderer.render(scene, camera);
+    };
+    animate();
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) cancelAnimationFrame(frame);
+      else animate();
+    });
+  } catch (error) {
+    console.info("3D enhancement unavailable; using the CSS hero background.", error);
   }
 }
-
-function applyTheme(theme) {
-  const selectedTheme = theme === "dark" ? "dark" : "light";
-  const isDark = selectedTheme === "dark";
-
-  document.body.dataset.theme = selectedTheme;
-
-  if (themeLamp) {
-    themeLamp.setAttribute("aria-pressed", String(isDark));
-    themeLamp.setAttribute(
-      "aria-label",
-      isDark ? "Switch to day mode" : "Switch to night mode"
-    );
-    themeLamp.setAttribute(
-      "title",
-      isDark ? "Switch to day mode" : "Switch to night mode"
-    );
-  }
-
-  themeColorMeta?.setAttribute(
-    "content",
-    isDark ? "#0d141b" : "#f7f9fa"
-  );
-
-  try {
-    localStorage.setItem(themeStorageKey, selectedTheme);
-  } catch {
-    // The theme remains usable for the current visit without storage.
-  }
-}
-
-// New visitors start in day mode; returning visitors keep their preference.
-applyTheme(getSavedTheme());
-
-themeLamp?.addEventListener("click", () => {
-  const nextTheme = document.body.dataset.theme === "dark" ? "light" : "dark";
-
-  themeLamp.classList.remove("is-clicked");
-  void themeLamp.offsetWidth;
-  themeLamp.classList.add("is-clicked");
-
-  applyTheme(nextTheme);
-
-  window.setTimeout(() => {
-    themeLamp.classList.remove("is-clicked");
-  }, 420);
-});
+createHeroScene();
