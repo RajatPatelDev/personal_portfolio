@@ -40,13 +40,13 @@ Application entry point. Imports and starts each independent feature module and 
 Controls the mobile menu, closes it after navigation or Escape, and tracks the visible page section to set `aria-current="location"` on the matching navigation link.
 
 ### card-interactions.js
-Adds pointer-based perspective rotation and pointer-following light to elements marked with `data-tilt`. Uses requestAnimationFrame to avoid applying a style update for every pointer event. Disabled for reduced-motion preferences and devices without a fine hover pointer.
+Adds pointer-based perspective rotation and pointer-following light to elements marked with `data-tilt`. Uses requestAnimationFrame to avoid applying a style update for every pointer event. The compositor hint is enabled only during an active tilt and cleared on reset. Disabled for reduced-motion preferences and devices without a fine hover pointer.
 
 ### scroll-effects.js
 Uses IntersectionObserver to reveal content as it enters the viewport. It also updates the header's reading-progress custom property and scrolled state using a requestAnimationFrame-throttled scroll handler.
 
 ### hero-scene.js
-Dynamically imports Three.js and builds the hero scene: wireframe polyhedra, orbital rings, particles and lighting. Pointer/touch input changes the scene's rotation and camera parallax. Rendering pauses when the canvas is off-screen or the document is hidden. Resources are released on page hide. A CSS fallback remains if the module cannot load.
+Dynamically imports Three.js and builds the hero scene: wireframe polyhedra, orbital rings, particles and lighting. Pointer/touch input changes the scene's rotation and camera parallax. A ResizeObserver tracks the canvas container. Rendering pauses when the canvas is off-screen or the document is hidden. Input listeners, observers, geometries, materials and renderer resources are released on page hide. A CSS fallback remains if the module cannot load.
 
 ### project-scenes.js
 Adds pointer-driven parallax to the decorative visual layers inside project visuals marked with `data-project-scene`. It only changes CSS custom properties on the inner scene layer, uses requestAnimationFrame to coalesce pointer events, and skips initialization for reduced-motion preferences. It does not control project content or links.
