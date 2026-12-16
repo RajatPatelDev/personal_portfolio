@@ -46,3 +46,10 @@
     display: block;
   }
 }
+
+
+/* Scroll entrance: content remains visible if JavaScript is unavailable. */
+.reveal-on-scroll{opacity:0;transform:translate3d(0,24px,0);transition:opacity .72s var(--ease),transform .72s var(--ease);transition-delay:var(--reveal-delay,0ms)}
+.reveal-on-scroll.is-visible{opacity:1;transform:translate3d(0,0,0)}
+.expertise-card.reveal-on-scroll,.project-card.reveal-on-scroll{transform:translate3d(0,28px,0) scale(.985)}
+.expertise-card.reveal-on-scroll.is-visible,.project-card.reveal-on-scroll.is-visible{transform:translate3d(0,0,0) scale(1)}
