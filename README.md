@@ -1,20 +1,34 @@
 # Rajat Patel — Interactive Portfolio
 
-A responsive, single-page portfolio with a centered cinematic hero, subtle interactive Three.js scene, dimensional cards and a modular front-end structure.
+A responsive, single-page portfolio for IT infrastructure, cloud, technology interests and selected software projects. The interface uses a restrained charcoal-and-champagne visual system, modular front-end code and optional 3D interactions.
+
+## Current development status
+
+- **Phase 1 — 3D redesign foundation:** complete on this development branch.
+- **Layout correction:** Expertise and Experience section grid issue corrected.
+- **Phase 2 — Advanced interactions:** implemented in source, including scroll reveals, active navigation, pointer-lit 3D cards and animated project visuals.
+- **Documentation pass:** project overview, development log, architecture, code guide and UI/UX guide added. Source files now include section-level explanatory comments.
+- **Preview deployment:** do not treat as live until the GitHub Actions preview workflow succeeds and the resulting URL is verified.
 
 ## Design system
 
-- Deep charcoal surfaces with restrained champagne and warm-metal accents.
-- Centered hero with pointer- and touch-responsive 3D geometry.
-- Consistent full-width section layouts and responsive content grids.
-- Perspective tilt interactions with pointer-following light on skill, project and experience cards.
-- Scroll-triggered reveals and active navigation state as sections enter the viewport.
-- Reduced-motion support and a CSS-first fallback if WebGL or the Three.js CDN is unavailable.
+- Deep charcoal / green-black surfaces with champagne and warm-metal accents.
+- Manrope for interface typography and DM Mono for technical labels.
+- Centered hero with pointer/touch-responsive Three.js geometry.
+- Consistent section labels, content grids and responsive card layouts.
+- Subtle card tilt, pointer-following light and scroll-triggered reveals.
+- Reduced-motion support and CSS-first fallbacks where applicable.
 
-## Project structure
+## Repository structure
 
 ```text
 personal_portfolio/
+├── docs/
+│   ├── PROJECT_OVERVIEW.md
+│   ├── DEVELOPMENT_LOG.md
+│   ├── ARCHITECTURE.md
+│   ├── CODE_GUIDE.md
+│   └── UI_UX_GUIDE.md
 ├── assets/
 │   ├── css/
 │   │   ├── main.css
@@ -29,39 +43,64 @@ personal_portfolio/
 │       ├── main.js
 │       ├── navigation.js
 │       ├── card-interactions.js
+│       ├── scroll-effects.js
 │       └── hero-scene.js
 ├── index.html
 └── README.md
 ```
 
+## Documentation
+
+Start here when exploring the project:
+
+| Document | What it explains |
+| --- | --- |
+| [Project Overview](docs/PROJECT_OVERVIEW.md) | Purpose, design goals, page sections and scope. |
+| [Development Log](docs/DEVELOPMENT_LOG.md) | What changed in each development phase and why. |
+| [Architecture](docs/ARCHITECTURE.md) | Runtime flow and responsibilities of each module. |
+| [Code Guide](docs/CODE_GUIDE.md) | What each HTML, CSS and JavaScript section does. |
+| [UI/UX Guide](docs/UI_UX_GUIDE.md) | Visual rules, responsive behavior, motion and accessibility. |
+
 ## JavaScript modules
 
-- `main.js`: application entry point and module initialization.
-- `navigation.js`: accessible mobile navigation and keyboard dismissal.
-- `card-interactions.js`: pointer-based 3D tilt and pointer-following light for cards on fine-pointer devices.
-- `scroll-effects.js`: section/card reveal animations and a lightweight page-reading progress indicator.
-- `hero-scene.js`: Three.js scene, pointer/touch parallax, responsive rendering and visibility-aware animation.
+- `main.js`: application entry point and feature initialization.
+- `navigation.js`: accessible mobile navigation and active-section highlighting.
+- `card-interactions.js`: pointer-based 3D tilt and local pointer lighting.
+- `scroll-effects.js`: reveal animations and header reading-progress indicator.
+- `hero-scene.js`: Three.js geometry, particles, lighting, pointer/touch parallax, render lifecycle and fallback.
 
 ## CSS modules
 
-- `tokens.css`: color, typography, spacing and motion tokens.
-- `base.css`: resets, shared utilities and global foundations.
-- `header.css`: sticky header and navigation.
-- `hero.css`: centered hero and canvas layering.
-- `sections.css`: section grids, spacing and content hierarchy.
-- `cards.css`: dimensional cards and project visuals.
-- `responsive.css`: tablet, mobile and reduced-motion behavior.
-- `main.css`: stylesheet entry point importing the modules above.
+- `tokens.css`: global design tokens.
+- `base.css`: reset, document defaults and shared utilities.
+- `header.css`: sticky header, navigation and reading progress.
+- `hero.css`: hero layout, canvas layers and hero typography.
+- `sections.css`: section grids, headings, spacing and reveal transitions.
+- `cards.css`: skill, project and experience cards, 3D lighting and animations.
+- `responsive.css`: tablet/mobile layout and reduced-motion overrides.
+- `main.css`: imports all CSS modules in cascade order.
+
+## Code commenting convention
+
+Each source file includes a short responsibility header or section comments. Comments describe logical blocks and non-obvious behavior rather than restating every property or line. When adding a feature, update the relevant code comments and the documentation in `docs/`.
 
 ## Run locally
 
-Use VS Code Live Server or any static HTTP server and open `index.html`. The Three.js module is loaded from jsDelivr; if it cannot load, the CSS hero treatment remains visible.
+1. Clone the repository and switch to the development branch:
+   ```bash
+   git clone https://github.com/RajatPatelDev/personal_portfolio.git
+   cd personal_portfolio
+   git switch redesign/3d-portfolio
+   ```
+2. Open the folder in VS Code.
+3. Run `index.html` using the Live Server extension or another local static HTTP server.
+4. The Three.js hero enhancement loads from jsDelivr. Internet access is required for that module; the rest of the static page should remain available if the module cannot load.
 
-## Projects
+## Project links and status
 
-- **LISA** links to its source repository. No live browser demo is advertised.
-- **TraceNest** is presented as a product concept. Add a verified public repository and demo URL when available.
+- **LISA:** links to its source repository. No live browser demo is currently advertised.
+- **TraceNest:** presented as a product concept. Add a verified public repository and demo URL when available.
 
-## Deployment
+## Branch and deployment
 
-Development happens on `redesign/3d-portfolio`. Keep the production `main` branch unchanged until the redesign has been reviewed and the preview deployment is verified.
+Active development is on `redesign/3d-portfolio`. Keep the production `main` branch unchanged until the redesign has been reviewed and preview deployment is verified. A successful source commit is not proof that GitHub Pages deployment succeeded.
