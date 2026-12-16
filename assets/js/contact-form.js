@@ -1,9 +1,14 @@
 /**
- * Contact form submission.
- * Uses Formspree's hosted endpoint so the static GitHub Pages site needs no server.
- * Replace the pending form ID with the endpoint created in the Formspree dashboard.
+ * Contact form client for Rajat's Contact API V1.0.
+ * Uses a native form POST to a hidden iframe; Apps Script returns a
+ * postMessage response so this static GitHub Pages site can show real feedback.
  */
-const FORM_ENDPOINT = "https://formspree.io/f/FORM_ID_PENDING";
+const API_ENDPOINT = "https://script.google.com/macros/s/DEPLOYMENT_ID/exec";
+const API_MESSAGE_TYPE = "RAJAT_CONTACT_API";
+const ALLOWED_MESSAGE_ORIGINS = new Set([
+  "https://script.google.com",
+  "https://script.googleusercontent.com",
+]);
 
 export function initContactForm() {
   const form = document.querySelector("#contact-form");
@@ -12,47 +17,74 @@ export function initContactForm() {
 
   const submitButton = form.querySelector('button[type="submit"]');
   const defaultButtonText = submitButton?.innerHTML ?? "Send message";
+  const iframe = document.createElement("iframe");
+  iframe.name = "contact-api-response";
+  iframe.title = "Contact form submission response";
+  iframe.hidden = true;
+  iframe.setAttribute("aria-hidden", "true");
+  document.body.appendChild(iframe);
 
-  form.addEventListener("submit", async (event) => {
+  let isSubmitting = false;
+  let timeoutId;
+
+  function setSubmitting(value) {
+    isSubmitting = value;
+    if (submitButton) {
+      submitButton.disabled = value;
+      submitButton.textContent = value ? "Sending…" : defaultButtonText;
+    }
+  }
+
+  function finish(payload) {
+    if (!isSubmitting) return;
+    window.clearTimeout(timeoutId);
+    setSubmitting(false);
+
+    if (payload.ok) {
+      form.reset();
+      status.textContent = payload.notificationSent === false
+        ? "Your message was saved, but the email notification could not be sent. Thank you for reaching out."
+        : "Thanks for reaching out! Your message has been sent successfully.";
+      status.classList.remove("is-error");
+      return;
+    }
+
+    status.textContent = payload.message || "The message could not be sent. Please try again.";
+    status.classList.add("is-error");
+  }
+
+  window.addEventListener("message", (event) => {
+    if (!ALLOWED_MESSAGE_ORIGINS.has(event.origin)) return;
+    if (event.source !== iframe.contentWindow) return;
+    if (event.data?.type !== API_MESSAGE_TYPE || !event.data.payload) return;
+    finish(event.data.payload);
+  });
+
+  form.addEventListener("submit", (event) => {
     event.preventDefault();
     status.textContent = "";
     status.classList.remove("is-error");
 
-    if (!form.reportValidity()) return;
+    if (isSubmitting || !form.reportValidity()) return;
 
-    if (FORM_ENDPOINT.endsWith("FORM_ID_PENDING")) {
-      status.textContent = "The form is ready, but email delivery still needs to be connected. Please check back soon.";
+    if (API_ENDPOINT.includes("DEPLOYMENT_ID")) {
+      status.textContent = "The contact service is not connected yet. Please try again soon.";
       status.classList.add("is-error");
       return;
     }
 
-    if (submitButton) {
-      submitButton.disabled = true;
-      submitButton.textContent = "Sending…";
-    }
+    setSubmitting(true);
+    form.action = API_ENDPOINT;
+    form.target = iframe.name;
 
-    try {
-      const response = await fetch(FORM_ENDPOINT, {
-        method: "POST",
-        body: new FormData(form),
-        headers: { Accept: "application/json" },
+    timeoutId = window.setTimeout(() => {
+      finish({
+        ok: false,
+        message: "The request timed out. Please check your connection and try again."
       });
+    }, 30000);
 
-      if (!response.ok) {
-        const result = await response.json().catch(() => ({}));
-        throw new Error(result.errors?.map((item) => item.message).join(" ") || "The message could not be sent. Please try again.");
-      }
-
-      form.reset();
-      status.textContent = "Thanks for reaching out! Your message has been sent successfully.";
-    } catch (error) {
-      status.textContent = error.message || "Something went wrong. Please try again in a moment.";
-      status.classList.add("is-error");
-    } finally {
-      if (submitButton) {
-        submitButton.disabled = false;
-        submitButton.innerHTML = defaultButtonText;
-      }
-    }
+    // Native URL-encoded form submission avoids a cross-origin fetch preflight.
+    form.submit();
   });
 }
