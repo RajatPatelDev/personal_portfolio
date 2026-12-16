@@ -1,3 +1,5 @@
+const SECTION_IDS = ["about", "expertise", "projects", "experience", "contact"];
+
 export function initNavigation() {
   const toggle = document.querySelector(".menu-toggle");
   const nav = document.querySelector("#site-nav");
@@ -14,4 +16,23 @@ export function initNavigation() {
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") setOpen(false);
   });
+
+  const links = [...nav.querySelectorAll('a[href^="#"]')];
+  const sections = SECTION_IDS.map((id) => document.getElementById(id)).filter(Boolean);
+  if (!("IntersectionObserver" in window) || !sections.length) return;
+
+  const sectionObserver = new IntersectionObserver((entries) => {
+    const visible = entries
+      .filter((entry) => entry.isIntersecting)
+      .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+    if (!visible) return;
+
+    links.forEach((link) => {
+      const active = link.getAttribute("href") === `#${visible.target.id}`;
+      if (active) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  }, { rootMargin: "-22% 0px -58% 0px", threshold: [0, 0.15, 0.35, 0.6] });
+
+  sections.forEach((section) => sectionObserver.observe(section));
 }
