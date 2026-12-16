@@ -35,6 +35,7 @@ This guide explains what each source file and its major code sections do. Keep i
 - **Capability checks:** respects reduced-motion and fine-pointer preferences.
 - **Card selection:** finds elements marked with `data-tilt`.
 - **Pointer painting:** converts pointer position into normalized coordinates and perspective rotation.
+- **Compositor hint:** enables `will-change` only during active tilt and clears it on reset to avoid promoting every card permanently.
 - **Frame scheduling:** uses requestAnimationFrame to coalesce pointer updates.
 - **Reset behavior:** removes transforms and lighting state when the pointer leaves or is cancelled.
 
@@ -61,11 +62,12 @@ This guide explains what each source file and its major code sections do. Keep i
 - **Orbital system:** creates two torus rings around the central geometry.
 - **Particle field:** creates a lightweight point cloud for depth.
 - **Lighting:** adds ambient, warm and cool point lights.
-- **Responsive resize:** adjusts renderer size, camera aspect and object scale.
+- **Responsive resize:** uses ResizeObserver on the canvas container to adjust renderer size, camera aspect and object scale.
 - **Pointer/touch input:** maps input coordinates to target parallax values.
 - **Visibility observer:** pauses rendering while the canvas is outside the viewport.
 - **Animation loop:** eases pointer movement and rotates scene objects before rendering.
-- **Lifecycle cleanup:** stops animation and disposes renderer/geometry on page hide.
+- **Lifecycle cleanup:** stops animation, disconnects observers, removes input/visibility listeners and disposes scene geometries/materials and renderer on page hide.
+- **Reduced-motion fallback:** leaves the CSS hero treatment active when animation is disabled by preference.
 - **Fallback handling:** logs a warning and retains CSS decoration if Three.js cannot load.
 
 ## CSS
