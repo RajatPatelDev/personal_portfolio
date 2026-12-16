@@ -16,8 +16,10 @@
   <script type="module" src="assets/js/main.js"></script>
 </head>
 <body>
+  <!-- Decorative page ambience: visual-only background layers. -->
   <div class="ambient ambient-one" aria-hidden="true"></div>
   <div class="ambient ambient-two" aria-hidden="true"></div>
+  <!-- Global header: brand, responsive menu control and section navigation. -->
   <header class="site-header">
     <a class="brand" href="#home" aria-label="Rajat Patel home"><span class="brand-mark">RP</span><span>RAJAT PATEL<span class="gold">.</span></span></a>
     <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="site-nav"><span></span><span></span></button>
@@ -28,6 +30,7 @@
   </header>
 
   <main>
+    <!-- Hero: personal introduction, interactive 3D canvas and primary actions. -->
     <section class="hero" id="home">
       <canvas id="hero-canvas" aria-hidden="true"></canvas><div class="hero-glow" aria-hidden="true"></div>
       <div class="hero-grid" aria-hidden="true"></div>
@@ -44,6 +47,7 @@
       <span class="hero-index" aria-hidden="true">01 / 05</span>
     </section>
 
+    <!-- About: professional foundation and current learning direction. -->
     <section class="section about section-shell" id="about">
       <div class="section-label"><span>01</span> ABOUT ME</div>
       <div class="section-main">
@@ -52,6 +56,7 @@
       </div>
     </section>
 
+    <!-- Expertise: grouped technical skills presented as interactive cards. -->
     <section class="section expertise-section" id="expertise" aria-labelledby="expertise-title">
       <div class="section-shell">
         <div class="section-label"><span>02</span> TECHNICAL EXPERTISE</div>
@@ -67,6 +72,7 @@
       </div>
     </section>
 
+    <!-- Projects: selected work, project status and available repository/demo links. -->
     <section class="section projects-section section-shell" id="projects" aria-labelledby="projects-title">
       <div class="section-label"><span>03</span> SELECTED PROJECTS</div>
       <div class="section-main">
@@ -79,6 +85,7 @@
       </div>
     </section>
 
+    <!-- Experience: current professional role and practical responsibilities. -->
     <section class="section experience-section" id="experience" aria-labelledby="experience-title">
       <div class="section-shell">
         <div class="section-label"><span>04</span> EXPERIENCE</div>
@@ -86,9 +93,11 @@
       </div>
     </section>
 
+    <!-- Contact: closing message and primary contact destination. -->
     <section class="contact-section section-shell" id="contact"><p class="eyebrow">05 / GET IN TOUCH</p><h2>Let’s make<br><span>technology useful.</span></h2><p>Open to thoughtful conversations about technology, projects, learning and collaboration.</p><a class="button button-primary" href="https://github.com/RajatPatelDev" target="_blank" rel="noopener noreferrer">Connect on GitHub <span>↗</span></a></section>
   </main>
 
+  <!-- Footer: brand, automatically populated year and back-to-top navigation. -->
   <footer class="site-footer"><a class="brand" href="#home"><span class="brand-mark">RP</span><span>RAJAT PATEL<span class="gold">.</span></span></a><span>Designed to evolve. © <span id="year"></span> Rajat Patel.</span><a href="#home">BACK TO TOP ↑</a></footer>
 </body>
 </html>
