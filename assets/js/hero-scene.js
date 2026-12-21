@@ -46,7 +46,8 @@ function addCat(THREE,parent,x,y,z){
   const eyes=new THREE.Mesh(new THREE.SphereGeometry(.012,6,6),eye);eyes.position.set(.2,.235,.09);cat.add(eyes);
   return cat;
 }
-\nfunction addRock(THREE,parent,x,y,z,sx,sy,sz,color=0x273b39){
+
+function addRock(THREE,parent,x,y,z,sx,sy,sz,color=0x273b39){
   const mesh=new THREE.Mesh(new THREE.IcosahedronGeometry(1,1),material(THREE,color,.96));
   mesh.position.set(x,y,z);mesh.scale.set(sx,sy,sz);parent.add(mesh);return mesh;
 }
@@ -86,7 +87,9 @@ export async function initHeroScene(){
     addRock(THREE,world,.9,-.92,.4,.36,.2,.32,0x1e3431);
 
     // Main cabin, distinct tree silhouettes and low shrubs across the island.
-    addHouse(THREE,world,-.12,-.02,.18);\n    addExplorer(THREE,world,-.58,-.02,.28);\n    addCat(THREE,world,.28,-.02,.52);
+    addHouse(THREE,world,-.12,-.02,.18);
+    addExplorer(THREE,world,-.58,-.02,.28);
+    addCat(THREE,world,.28,-.02,.52);
     addTree(THREE,world,.78,-.02,-.18,1.05);
     addTree(THREE,world,-.94,-.02,-.14,.76);
     [[-.64,.0,.42,.12],[.36,.0,.52,.1],[1.12,.0,.22,.13],[-1.2,.0,.1,.1]].forEach(([x,y,z,r])=>{
