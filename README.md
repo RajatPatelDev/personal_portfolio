@@ -63,7 +63,7 @@ Start here when exploring the project:
 | [Development Log](docs/DEVELOPMENT_LOG.md) | What changed in each development phase and why. |
 | [Architecture](docs/ARCHITECTURE.md) | Runtime flow and responsibilities of each module. |
 | [Code Guide](docs/CODE_GUIDE.md) | What each HTML, CSS and JavaScript section does. |
-| [UI/UX Guide](docs/UI_UX_GUIDE.md) | Visual rules, responsive behavior, motion and accessibility. |
+| [UI/UX Guide](docs/UI_UX_GUIDE.md) | Visual rules, responsive behavior, motion and accessibility. |\n| [Portfolio OS v3.0 Blueprint](docs/PORTFOLIO_OS_V3_BLUEPRINT.md) | Approved product vision, homepage layout, Liquid Glass system, architecture, implementation phases and acceptance criteria. |
 
 ## JavaScript modules
 
