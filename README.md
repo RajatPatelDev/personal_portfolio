@@ -21,7 +21,9 @@ A responsive, single-page portfolio for IT infrastructure, cloud, technology int
 - Manrope for interface typography and DM Mono for technical labels.
 - Command Deck hero with a CSS-first floating island and optional pointer/touch-responsive Three.js geometry.
 - Consistent section labels, content grids and responsive card layouts.
-- Subtle card tilt, pointer-following light and scroll-triggered reveals.
+- Unified Liquid Glass surfaces for cards, floating panels, controls and project UI.
+- Fluid hover/press transitions, restrained pointer lighting and softer 5-degree card tilt.
+- Scroll-triggered reveals with reduced-motion and reduced-transparency fallbacks.
 - Reduced-motion support and CSS-first fallbacks where applicable.
 
 ## Repository structure
@@ -114,7 +116,8 @@ node scripts/validate-site.mjs
 - `project-scenes.css`: layered 3D visual environments for LISA and TraceNest.
 - `contact-form.css`: responsive contact form layout and field styling.
 - `responsive.css`: tablet/mobile layout and reduced-motion overrides.
-- `glass.css`: reusable Liquid Glass surfaces and controls.
+- `glass.css`: foundational Liquid Glass surfaces and controls.
+- `ui-system.css`: unified glass treatment, fluid card/control motion, focus states and accessibility fallbacks.
 - `command-deck.css`: responsive CSS-first hero island.
 - `main.css`: imports all CSS modules in cascade order.
 
