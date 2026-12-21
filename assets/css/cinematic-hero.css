@@ -130,3 +130,22 @@
 @media(min-width:761px) and (max-height:820px){
   .hero-world{top:4%;height:68%;transform:scale(.9)}
 }
+
+
+/* Rail alignment and hover containment refinement. */
+@media (min-width:761px){
+  .hero-rail{box-sizing:border-box;overflow:visible}
+  .rail-nav{box-sizing:border-box;width:100%;min-width:0;padding:0;margin-inline:0}
+  .rail-nav a{
+    box-sizing:border-box;
+    width:100%;
+    max-width:100%;
+    min-width:0;
+    justify-content:center;
+    gap:7px;
+    padding-inline:6px;
+    overflow:hidden;
+  }
+  .rail-nav a span{flex:0 0 20px;width:20px;text-align:center}
+  .rail-nav a small{flex:0 1 auto;min-width:0;text-align:center;white-space:nowrap}
+}
