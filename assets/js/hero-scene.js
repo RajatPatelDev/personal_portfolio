@@ -37,11 +37,11 @@ export async function initHeroScene(){
   try{
     const THREE=await import(THREE_URL);
     const scene=new THREE.Scene();
-    const camera=new THREE.PerspectiveCamera(34,1,.1,100);camera.position.set(0,.18,11.2);
+    const camera=new THREE.PerspectiveCamera(34,1,.1,100);camera.position.set(0,.18,12.6);
     renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:"low-power"});
     renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.35));
     renderer.outputColorSpace=THREE.SRGBColorSpace;
-    renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;
+    renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.96;
     renderer.setClearColor(0x000000,0);
 
     const world=new THREE.Group();world.position.set(.5,-.22,0);scene.add(world);
@@ -104,7 +104,7 @@ export async function initHeroScene(){
     const resize=()=>{
       const {width,height}=canvas.getBoundingClientRect();if(!width||!height)return;
       renderer.setSize(width,height,false);camera.aspect=width/height;camera.updateProjectionMatrix();
-      const scale=width<650?.62:width<1000?.78:.92;world.scale.setScalar(scale);
+      const scale=width<650?.54:width<1000?.70:.80;world.scale.setScalar(scale);
       world.position.x=width<760?0:.48;
     };
     const resizeObserver=new ResizeObserver(resize);resizeObserver.observe(canvas);resize();
