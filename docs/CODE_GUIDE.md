@@ -175,3 +175,10 @@ Use short comments to label logical blocks, not to repeat every CSS property or 
 ### Experience and Skills Intelligence styles
 - `assets/css/cards.css` styles category filters, evidence-context labels, skill notes and the practical-work grid in the current-role card.
 - `assets/css/responsive.css` stacks the filter and experience detail layout on narrow screens.
+
+
+### `scripts/validate-site.mjs`
+- Reads the static HTML entry point and checks duplicate IDs and missing local fragment targets.
+- Verifies local asset references, CSS imports and relative JavaScript module imports.
+- Checks that external links using `target="_blank"` also include `rel="noopener"`.
+- Uses Node.js built-ins only; no runtime dependency is added to the deployed site.
