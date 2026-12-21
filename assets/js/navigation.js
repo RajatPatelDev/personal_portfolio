@@ -37,9 +37,15 @@ export function initNavigation() {
     const hero=document.querySelector("#home");
     const rail=document.querySelector(".hero-rail");
     if(hero){
+      // Set the initial home state synchronously so the legacy sticky header never flashes above the hero.
+      const setHeroState=(active)=>{
+        document.body.classList.toggle("hero-active",active);
+        rail?.classList.toggle("is-outside-hero",!active);
+      };
+      const initialRect=hero.getBoundingClientRect();
+      setHeroState(initialRect.bottom>0 && initialRect.top<window.innerHeight);
       const heroObserver=new IntersectionObserver(([entry])=>{
-        document.body.classList.toggle("hero-active",entry.isIntersecting);
-        rail?.classList.toggle("is-outside-hero",!entry.isIntersecting);
+        setHeroState(entry.isIntersecting);
       },{threshold:.08});
       heroObserver.observe(hero);
     }
