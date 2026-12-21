@@ -194,3 +194,24 @@ For each future phase:
 - Source-level checks: verify all five filter controls map to four cards, default state shows all cards, and filter logic uses native hidden state plus accessible button state.
 - Check that no percentage-based or unsupported proficiency scores are introduced.
 - Browser keyboard, mobile layout and screen-reader announcement checks remain required.
+
+
+## Portfolio OS v3.0 — Milestone 5: Final Polish & Quality Assurance
+
+### Goals
+- Add a keyboard-accessible skip link to the main content.
+- Establish a repeatable static integrity check for local navigation, assets and module wiring.
+- Run the same check in GitHub Actions for redesign pushes and pull requests targeting main.
+- Correct repository documentation and file-tree accuracy.
+
+### Changes
+- Added a visible-on-focus skip link targeting the main landmark.
+- Added `scripts/validate-site.mjs`, a dependency-free Node.js validator for duplicate IDs, local fragment links, local assets, CSS imports, JavaScript relative imports and safe external links.
+- Added `.github/workflows/quality.yml` to run the validator on pushes to `redesign/3d-portfolio` and pull requests targeting `main`.
+- Corrected README file-tree formatting and documented current modules and local quality-check command.
+- Updated architecture and code guide documentation.
+
+### Verification boundaries
+- Automated static checks do not replace desktop/mobile browser testing, keyboard and screen-reader testing, contrast measurement, performance profiling or WebGL fallback testing.
+- Preview deployment must be confirmed from the exact latest commit's GitHub Actions run and the deployed URL must be checked before merge.
+- Production `main` remains untouched until explicit approval.
