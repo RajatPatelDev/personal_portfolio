@@ -6,7 +6,7 @@ The project is a static, browser-rendered front end. HTML defines content and se
 
 ```text
 index.html
-  ├── assets/css/main.css
+  ├── scripts/validate-site.mjs  (static integrity checks)\n  ├── assets/css/main.css
   │     ├── command-deck.css
   │     ├── tokens.css
   │     ├── base.css
@@ -99,3 +99,8 @@ The Projects section contains two distinct, CSS-rendered environments for LISA a
 ## Experience and Skills Intelligence (Milestone 4)
 
 The Expertise section uses four evidence-context categories: professional experience, hands-on labs/practice, learning/exploration and personal projects. A small filter module lets visitors show one category or all categories. Filters update native `hidden` state, `aria-pressed` and a polite live result message. The Experience section expands the current infrastructure-support role into practical work areas without adding unverified dates, metrics or seniority claims.
+
+
+## Quality gate (Milestone 5)
+
+The GitHub Actions quality workflow runs a dependency-free Node.js validation script on the redesign branch and pull requests to `main`. It checks duplicate HTML IDs, local fragment targets, local asset references, CSS imports, relative JavaScript imports and safe `rel` attributes for links opening new tabs. This catches common repository integration errors but does not claim visual, browser, assistive-technology or performance certification.
