@@ -13,8 +13,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <script src="script.js" defer></script>
+  <link rel="stylesheet" href="styles.css">\n  <link rel="stylesheet" href="assets/css/cinematic-hero.css">
+  <script src="script.js" defer></script>\n  <script type="module">import { initHeroScene } from "./assets/js/hero-scene.js"; initHeroScene();</script>
 </head>
 <body>
   <!-- BACKGROUND TEXTURE -->
@@ -44,24 +44,97 @@
 
   <main>
     <!-- SECTION 00: HERO / INTRODUCTION -->
-    <section class="hero section-wrap" id="home" aria-labelledby="hero-heading">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="status-dot"></span> OPEN TO LEARNING · BUILDING IN PUBLIC</p>
-        <h1 id="hero-heading">Building technology.<br><span class="gradient-text">Creating products.</span></h1>
-        <p class="hero-intro">I’m Rajat — an IT infrastructure professional exploring cloud, automation, and software product development. I like turning practical problems into useful, well-crafted solutions.</p>
+    <!-- SECTION 00: CINEMATIC DESKTOP HERO -->
+    <section class="cinematic-hero" id="home" aria-labelledby="hero-heading">
+      <canvas id="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="cinema-grain" aria-hidden="true"></div>
+
+      <aside class="hero-rail" aria-label="Portfolio navigation">
+        <a class="rail-monogram" href="#home" aria-label="Rajat Patel home">RP</a>
+        <span class="rail-name">RAJAT PATEL</span>
+        <nav class="rail-nav" aria-label="Home sections">
+          <a class="is-active" aria-current="page" href="#home"><span aria-hidden="true">⌂</span><small>Home</small></a>
+          <a href="#about"><span aria-hidden="true">♙</span><small>About</small></a>
+          <a href="#projects"><span aria-hidden="true">▱</span><small>Projects</small></a>
+          <a href="#focus"><span aria-hidden="true">⊞</span><small>Skills</small></a>
+          <a href="#experience"><span aria-hidden="true">▤</span><small>Experience</small></a>
+          <a href="#contact"><span aria-hidden="true">➤</span><small>Contact</small></a>
+        </nav>
+        <button class="rail-theme" type="button" aria-label="Switch to day mode" title="Toggle theme">☼</button>
+      </aside>
+
+      <div class="hero-topbar">
+        <span class="hero-availability"><i aria-hidden="true"></i> Available for Work</span>
+        <a href="https://github.com/RajatPatelDev" target="_blank" rel="noreferrer" aria-label="GitHub">GH</a>
+        <a href="#contact" aria-label="Contact">✉</a>
+      </div>
+
+      <div class="cinematic-copy">
+        <p class="hero-kicker">Hi, I’m <span aria-hidden="true"></span></p>
+        <h1 id="hero-heading">Rajat <span>Patel</span></h1>
+        <p class="cinema-subtitle">DEVELOPER · AI ENGINEER · CLOUD</p>
+        <p class="hero-description">I build intelligent, scalable and thoughtful digital experiences at the intersection of software, AI and cloud.</p>
         <div class="hero-actions">
-          <a class="button button-primary" href="#projects">Explore my work <span>↓</span></a>
-          <a class="button button-quiet" href="https://github.com/RajatPatelDev" target="_blank" rel="noreferrer">GitHub profile <span>↗</span></a>
+          <a class="button button-primary" href="#projects">Explore my work <span>↗</span></a>
+          <a class="button button-secondary" href="#contact">Let’s connect <span>↗</span></a>
         </div>
-        <div class="hero-meta"><span>BASED IN INDIA</span><span class="meta-line"></span><span>INFRASTRUCTURE · CLOUD · SOFTWARE</span></div>
+        <div class="cinema-specialties"><span>Full Stack</span><i></i><span>AI &amp; Automation</span><i></i><span>Cloud &amp; DevOps</span></div>
       </div>
-      <div class="hero-art" aria-label="Abstract technology illustration">
-        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div>
-        <div class="core"><span>RP</span><i></i></div>
-        <span class="orbit-label label-top">SYSTEMS</span><span class="orbit-label label-right">IDEAS</span><span class="orbit-label label-bottom">BUILD</span>
-        <div class="art-cross cross-one">+</div><div class="art-cross cross-two">+</div>
+
+      <div class="hero-world" aria-hidden="true">
+        <div class="world-backdrop"></div>
+        <div class="world-caption"><span>DESIGN · ENGINEER · CREATE</span><span>RP / 3D WORLD</span></div>
       </div>
-      <div class="scroll-cue"><span></span> SCROLL TO EXPLORE</div>
+
+      <div class="hero-process" aria-label="How I work">
+        <span><i>01</i> Code <b aria-hidden="true">&lt;/&gt;</b></span>
+        <span><i>02</i> Build <b aria-hidden="true">◇</b></span>
+        <span><i>03</i> Deploy <b aria-hidden="true">⌁</b></span>
+        <span><i>04</i> Automate <b aria-hidden="true">⚙</b></span>
+        <span><i>05</i> Scale <b aria-hidden="true">▥</b></span>
+      </div>
+
+      <div class="hero-side-stack">
+        <article class="hero-side-card hero-music-card" aria-label="Featured creative work">
+          <div class="hero-side-note">
+            <span class="side-note-icon" aria-hidden="true">♫</span>
+            <div><p class="side-card-label">PERSONAL CREATION</p><strong>Savera</strong><small>Music · Creative work</small></div>
+          </div>
+          <div class="music-wave" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        </article>
+        <article class="hero-side-card">
+          <p class="side-card-label">CURRENTLY BUILDING</p>
+          <ul>
+            <li><i></i><span><b>LISA</b> — Personal AI assistant</span></li>
+            <li><i></i><span><b>TraceNest</b> — Asset passport platform</span></li>
+            <li class="in-progress"><i></i><span><b>ServiceOS</b> — Maintenance platform</span></li>
+            <li class="in-progress"><i></i><span><b>Portfolio v3</b> — This experience</span></li>
+          </ul>
+          <div class="side-progress" aria-hidden="true"><span></span></div>
+        </article>
+      </div>
+
+      <div class="hero-metrics" aria-label="Portfolio highlights">
+        <div><b>04</b><span>Focus areas</span></div>
+        <div><b>03</b><span>Product builds</span></div>
+        <div><b>AI</b><span>Automation</span></div>
+        <div><b>Cloud</b><span>Core focus</span></div>
+      </div>
+
+      <div class="hero-project-strip" aria-label="Featured projects">
+        <a class="project-strip-card" href="https://github.com/RajatPatelDev/LISA" target="_blank" rel="noreferrer">
+          <span class="strip-icon" aria-hidden="true">◈</span><span><b>LISA</b><small>Personal AI assistant</small></span>
+        </a>
+        <a class="project-strip-card is-featured" href="#projects">
+          <span class="strip-icon" aria-hidden="true">⌘</span><span><b>Portfolio v3</b><small>Interactive 3D portfolio</small></span>
+        </a>
+        <a class="project-strip-card" href="#projects">
+          <span class="strip-icon" aria-hidden="true">◇</span><span><b>ServiceOS</b><small>Maintenance platform</small></span>
+        </a>
+      </div>
+
+      <div class="scroll-cue cinema-scroll"><span></span><b aria-hidden="true">⌄</b> SCROLL TO EXPLORE</div>
     </section>
 
     <!-- SECTION 01: ABOUT ME -->
