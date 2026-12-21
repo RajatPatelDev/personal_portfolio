@@ -3,3 +3,6 @@
 
 @media(max-width:680px){.nav a[aria-current="location"]:not(.nav-contact)::after{display:none}.nav a[aria-current="location"]{color:var(--gold-hi)}}
 @media(prefers-reduced-motion:reduce){.reveal-on-scroll,.reveal-on-scroll.is-visible{opacity:1;transform:none;transition:none}.orbit-a,.orbit-b,.trace-ring,.visual-core,.trace-qr,.project-visual::before{animation:none!important}}
+
+@media(max-width:680px){.skills-toolbar{gap:7px}.skill-filter{min-height:34px;padding-inline:10px;font-size:8px}.experience-focus ul{grid-template-columns:1fr;gap:12px}.experience-growth{line-height:1.8}}
+@media(prefers-reduced-motion:reduce){.skill-filter{transition:none}}
