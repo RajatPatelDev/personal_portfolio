@@ -17,3 +17,24 @@
 @keyframes ring-breathe{0%,100%{scale:1;opacity:.72}50%{scale:1.07;opacity:1}}
 @keyframes core-float{0%,100%{translate:0 0}50%{translate:0 -7px}}
 @keyframes visual-breathe{0%,100%{transform:scale(.94);opacity:.4}50%{transform:scale(1.05);opacity:.9}}
+
+
+/* Skills Explorer: clear category filters and honest evidence labels. */
+.skills-toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.skill-filter{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.025);color:var(--muted);font:9px var(--mono);cursor:pointer;transition:color .2s,border-color .2s,background .2s}
+.skill-filter:hover,.skill-filter.is-active{border-color:var(--glass-edge-active);background:rgba(112,234,219,.075);color:var(--text)}
+.skill-filter:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.skill-filter span{color:var(--accent);font-size:8px}
+.skills-result{min-height:18px;margin:0 0 16px;color:var(--muted-2);font:8px var(--mono);letter-spacing:.04em}
+.expertise-card[hidden]{display:none}
+.skill-context{margin:0 0 9px!important;color:var(--accent)!important;font:8px var(--mono)!important;letter-spacing:.1em;transform:translateZ(12px)}
+.skill-footnote{margin:14px 0 0!important;padding-top:10px;border-top:1px solid var(--line);color:var(--muted-2)!important;font-size:9px!important;transform:translateZ(10px)}
+.experience-content{min-width:0}
+.experience-card .experience-summary{max-width:700px;margin:0;color:var(--muted);font-size:12px;line-height:1.95;transform:translateZ(10px)}
+.experience-focus{margin-top:24px;padding-top:17px;border-top:1px solid var(--line)}
+.experience-focus ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 22px;margin:13px 0 0;padding:0;list-style:none}
+.experience-focus li{display:grid;gap:5px;font-size:10px;line-height:1.65}
+.experience-focus li strong{color:var(--text);font-weight:600}
+.experience-focus li span{color:var(--muted)}
+.experience-growth{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0;color:var(--muted);font-size:9px}
+.experience-growth span{color:var(--gold);font:8px var(--mono);letter-spacing:.08em}
