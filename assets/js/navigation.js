@@ -1,43 +1,50 @@
-// Navigation configuration: page sections that can activate a header link.
-const SECTION_IDS = ["about", "expertise", "projects", "experience", "contact"];
+// Navigation configuration: page sections that can activate the site and hero rails.
+const SECTION_IDS = ["home", "about", "expertise", "projects", "experience", "contact"];
 
-/** Initialize accessible mobile navigation and active-section highlighting. */
 export function initNavigation() {
-  const toggle = document.querySelector(".menu-toggle");
-  const nav = document.querySelector("#site-nav");
-  if (!toggle || !nav) return;
+  const toggle=document.querySelector(".menu-toggle");
+  const nav=document.querySelector("#site-nav");
+  if(toggle&&nav){
+    const setOpen=(open)=>{
+      nav.classList.toggle("open",open);
+      toggle.setAttribute("aria-expanded",String(open));
+      toggle.setAttribute("aria-label",open?"Close navigation":"Open navigation");
+    };
+    toggle.addEventListener("click",()=>setOpen(toggle.getAttribute("aria-expanded")!=="true"));
+    nav.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>setOpen(false)));
+    document.addEventListener("keydown",event=>{if(event.key==="Escape")setOpen(false);});
+  }
 
-  // Menu state: keep visual state and ARIA attributes synchronized.
-  const setOpen = (open) => {
-    nav.classList.toggle("open", open);
-    toggle.setAttribute("aria-expanded", String(open));
-    toggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
-  };
-
-  // Menu events: support pointer activation, link selection and Escape dismissal.
-  toggle.addEventListener("click", () => setOpen(toggle.getAttribute("aria-expanded") !== "true"));
-  nav.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => setOpen(false)));
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") setOpen(false);
-  });
-
-  // Active link tracking: observe visible sections and mark the matching nav item.
-  const links = [...nav.querySelectorAll('a[href^="#"]')];
-  const sections = SECTION_IDS.map((id) => document.getElementById(id)).filter(Boolean);
-  if (!("IntersectionObserver" in window) || !sections.length) return;
-
-  const sectionObserver = new IntersectionObserver((entries) => {
-    const visible = entries
-      .filter((entry) => entry.isIntersecting)
-      .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-    if (!visible) return;
-
-    links.forEach((link) => {
-      const active = link.getAttribute("href") === `#${visible.target.id}`;
-      if (active) link.setAttribute("aria-current", "location");
+  const links=[...document.querySelectorAll('#site-nav a[href^="#"], .rail-nav a[href^="#"]')];
+  const sections=SECTION_IDS.map(id=>document.getElementById(id)).filter(Boolean);
+  const setActive=(id)=>{
+    links.forEach(link=>{
+      const active=link.getAttribute("href")===`#${id}`;
+      if(active){link.setAttribute("aria-current","location");}
       else link.removeAttribute("aria-current");
+      if(link.closest(".rail-nav"))link.classList.toggle("is-active",active);
     });
-  }, { rootMargin: "-22% 0px -58% 0px", threshold: [0, 0.15, 0.35, 0.6] });
+  };
+  if("IntersectionObserver"in window&&sections.length){
+    const ratios=new Map();
+    const observer=new IntersectionObserver(entries=>{
+      entries.forEach(entry=>ratios.set(entry.target.id,entry.isIntersecting?entry.intersectionRatio:0));
+      const active=[...ratios.entries()].sort((a,b)=>b[1]-a[1])[0];
+      if(active&&active[1]>0)setActive(active[0]);
+    },{rootMargin:"-18% 0px -58% 0px",threshold:[0,.1,.25,.45,.65]});
+    sections.forEach(section=>observer.observe(section));
 
-  sections.forEach((section) => sectionObserver.observe(section));
+    const hero=document.querySelector("#home");
+    const rail=document.querySelector(".hero-rail");
+    if(hero){
+      const heroObserver=new IntersectionObserver(([entry])=>{
+        document.body.classList.toggle("hero-active",entry.isIntersecting);
+        rail?.classList.toggle("is-outside-hero",!entry.isIntersecting);
+      },{threshold:.08});
+      heroObserver.observe(hero);
+    }
+  } else {
+    const current=SECTION_IDS.find(id=>location.hash===`#${id}`)||"home";
+    setActive(current);
+  }
 }
