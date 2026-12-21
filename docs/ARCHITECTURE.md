@@ -7,6 +7,7 @@ The project is a static, browser-rendered front end. HTML defines content and se
 ```text
 index.html
   ├── assets/css/main.css
+  │     ├── command-deck.css
   │     ├── tokens.css
   │     ├── base.css
   │     ├── header.css
@@ -34,6 +35,9 @@ index.html
 
 ## JavaScript responsibilities
 
+### command-deck.js
+Adds subtle pointer-driven depth to the CSS command island. It is disabled for reduced-motion and coarse-pointer devices; semantic project links remain ordinary anchors.
+
 ### main.js
 Application entry point. Imports and starts each independent feature module and updates the footer year.
 
@@ -60,6 +64,7 @@ Adds pointer-driven parallax to the decorative visual layers inside project visu
 | File | Responsibility |
 | --- | --- |
 | main.css | Imports the CSS modules in dependency order. |
+| command-deck.css | Responsive CSS-only floating command island, project context panels and launcher dock. |
 | tokens.css | Central design tokens: colors, typography, spacing, easing and shadows. |
 | base.css | Reset, document defaults, shared containers, buttons, tags and focus styles. |
 | header.css | Sticky header, brand, navigation, active state and reading progress line. |
@@ -77,4 +82,5 @@ Adds pointer-driven parallax to the decorative visual layers inside project visu
 - Prefer CSS for presentation and JavaScript only for interaction/state.
 - Use feature detection and graceful fallbacks.
 - Respect `prefers-reduced-motion`.
-- Keep external dependencies limited; Three.js is dynamically loaded only for the hero enhancement. Project-card scenes use CSS 3D transforms and do not create another WebGL renderer.\n- Keep glass styling in a dedicated CSS layer with centralized tokens and a no-blur fallback; preserve native HTML interaction semantics.
+- Keep external dependencies limited; Three.js is dynamically loaded only for the hero enhancement. Project-card scenes use CSS 3D transforms and do not create another WebGL renderer.
+- Keep glass styling in a dedicated CSS layer with centralized tokens and a no-blur fallback; preserve native HTML interaction semantics.
