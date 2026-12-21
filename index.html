@@ -32,40 +32,82 @@
 
   <main id="main-content">
     <!-- Hero: personal introduction, interactive 3D canvas and primary actions. -->
-    <section class="hero" id="home">
-      <canvas id="hero-canvas" aria-hidden="true"></canvas><div class="hero-glow" aria-hidden="true"></div>
-      <div class="command-island" data-command-deck>
-        <div class="island-atmosphere" aria-hidden="true"></div>
-        <div class="island-orbit orbit-one" aria-hidden="true"></div>
-        <div class="island-orbit orbit-two" aria-hidden="true"></div>
-        <div class="island-platform" aria-hidden="true"><span></span><span></span><span></span></div>
-        <div class="island-core" aria-hidden="true"><span class="core-mark">RP</span><span class="core-ring"></span><span class="core-glint"></span></div>
-        <div class="deck-panel deck-status glass-panel">
-          <span class="deck-label">CURRENT FOCUS</span>
-          <strong>Building &amp; exploring</strong>
-          <span class="deck-status-line"><i></i> IN PROGRESS</span>
-        </div>
-        <div class="deck-panel deck-lisa glass-panel">
-          <span class="deck-icon">✳</span><span><strong>LISA</strong><small>Personal AI assistant</small></span><span class="deck-arrow">↗</span>
-        </div>
-        <div class="deck-panel deck-trace glass-panel">
-          <span class="deck-icon">⌗</span><span><strong>TraceNest</strong><small>Asset passport concept</small></span><span class="deck-arrow">↗</span>
-        </div>
-        <a class="deck-launch glass-dock" href="#projects"><span class="launch-indicator"></span><span>EXPLORE PROJECTS</span><span>↘</span></a>
-        <span class="island-coordinate" aria-hidden="true">PORTFOLIO OS / 01</span>
+    <section class="hero cinematic-hero" id="home" aria-labelledby="hero-title">
+      <canvas id="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="cinema-grain" aria-hidden="true"></div>
+
+      <aside class="hero-rail glass-panel" aria-label="Quick navigation">
+        <a class="rail-monogram" href="#home" aria-label="Rajat Patel home">RP</a>
+        <span class="rail-name">RAJAT PATEL</span>
+        <nav class="rail-nav" aria-label="Home section navigation">
+          <a class="is-active" href="#home"><span>⌂</span><small>Home</small></a>
+          <a href="#about"><span>♙</span><small>About</small></a>
+          <a href="#projects"><span>▱</span><small>Projects</small></a>
+          <a href="#expertise"><span>⠿</span><small>Skills</small></a>
+          <a href="#experience"><span>▤</span><small>Experience</small></a>
+          <a href="#contact"><span>↗</span><small>Contact</small></a>
+        </nav>
+        <a class="rail-theme" href="#about" aria-label="Explore the portfolio">◐</a>
+      </aside>
+
+      <div class="hero-topbar">
+        <span class="hero-availability"><i></i> Available for opportunities</span>
+        <a href="https://github.com/RajatPatelDev" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">GH</a>
+        <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a>
+        <a href="#contact" aria-label="Email Rajat">✉</a>
       </div>
-      <div class="hero-grid" aria-hidden="true"></div>
-      <div class="hero-content">
-        <p class="eyebrow"><span class="pulse"></span> IT INFRASTRUCTURE · CLOUD · SOFTWARE</p>
-        <p class="hero-kicker">HELLO, I'M</p>
-        <h1>Rajat <span>Patel</span><i>.</i></h1>
-        <p class="hero-role">IT Infrastructure Professional <span>—</span> Technology Enthusiast</p>
-        <p class="hero-description">I work with technology, solve practical problems and build towards better systems and useful digital products.</p>
-        <div class="hero-actions"><a class="button button-primary" href="#projects">Explore projects <span>↓</span></a><a class="button button-secondary" href="https://github.com/RajatPatelDev" target="_blank" rel="noopener noreferrer">GitHub profile <span>↗</span></a></div>
-        <div class="hero-foot"><span>BASED IN INDIA</span><span class="foot-line"></span><span>CURIOUS BY NATURE. PRACTICAL BY APPROACH.</span></div>
+
+      <div class="hero-content cinematic-copy">
+        <p class="hero-kicker">HI, I'M <span></span></p>
+        <h1 id="hero-title">Rajat <span>Patel</span></h1>
+        <p class="cinema-subtitle">Developer · IT Infrastructure · Cloud</p>
+        <p class="hero-description">I build intelligent, scalable and useful digital experiences at the intersection of infrastructure, software and AI.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#projects"><span>↗</span> Explore my work</a>
+          <a class="button button-secondary" href="#contact"><span>▣</span> Let’s connect</a>
+        </div>
+        <div class="cinema-specialties"><span>Full Stack</span><i></i><span>AI &amp; Automation</span><i></i><span>Cloud &amp; DevOps</span></div>
       </div>
-      <a class="scroll-cue" href="#about"><span></span> SCROLL TO EXPLORE</a>
-      <span class="hero-index" aria-hidden="true">01 / 05</span>
+
+      <div class="hero-world" aria-label="Interactive 3D portfolio world">
+        <div class="world-backdrop" aria-hidden="true"></div>
+        <div class="world-orbit world-orbit-a" aria-hidden="true"></div>
+        <div class="world-orbit world-orbit-b" aria-hidden="true"></div>
+        <div class="world-glass" aria-hidden="true"></div>
+        <div class="world-caption"><span>01 / DIGITAL ECOSYSTEM</span><span>BUILD · CREATE · EVOLVE</span></div>
+      </div>
+
+      <div class="hero-process" aria-label="Development workflow">
+        <span><i>01</i> Code <b>⌘</b></span><span><i>02</i> Build <b>◇</b></span><span><i>03</i> Deploy <b>⌁</b></span><span><i>04</i> Automate <b>⚙</b></span><span><i>05</i> Scale <b>↗</b></span>
+      </div>
+
+      <aside class="hero-side-stack">
+        <div class="hero-side-card glass-panel">
+          <p class="side-card-label">CURRENTLY BUILDING</p>
+          <ul><li><i></i><span><b>LISA</b> — Personal AI Assistant</span></li><li><i></i><span><b>TraceNest</b> — Asset Passport</span></li><li class="in-progress"><i></i><span><b>Portfolio OS</b> — This experience</span></li></ul>
+        </div>
+        <div class="hero-side-card hero-side-note glass-panel">
+          <span class="side-note-icon">✳</span><div><p class="side-card-label">CORE FOCUS</p><strong>AI · Cloud · DevOps</strong><small>Curiosity turned into practical work.</small></div>
+        </div>
+      </aside>
+
+      <div class="hero-metrics" aria-label="Portfolio overview">
+        <div><b>01</b><span>Professional foundation</span></div>
+        <div><b>03</b><span>Active project concepts</span></div>
+        <div><b>∞</b><span>Things still to learn</span></div>
+      </div>
+
+      <div class="hero-project-strip" aria-label="Featured projects">
+        <button class="project-strip-arrow" type="button" data-project-prev aria-label="Previous featured project">‹</button>
+        <a class="project-strip-card" href="#projects" data-featured-project="tracenest"><span class="strip-icon">▦</span><span><b>TraceNest</b><small>Asset Passport Platform</small></span></a>
+        <a class="project-strip-card is-featured" href="#projects" data-featured-project="lisa"><span class="strip-icon">✳</span><span><b>LISA</b><small>Personal AI Assistant</small></span></a>
+        <a class="project-strip-card" href="#projects" data-featured-project="serviceos"><span class="strip-icon">◇</span><span><b>ServiceOS</b><small>Product exploration</small></span></a>
+        <button class="project-strip-arrow" type="button" data-project-next aria-label="Next featured project">›</button>
+      </div>
+
+      <a class="scroll-cue cinema-scroll" href="#about"><span></span> SCROLL TO EXPLORE <b>⌄</b></a>
+      <span class="hero-index" aria-hidden="true">PORTFOLIO / 01</span>
     </section>
 
     <!-- About: professional foundation and current learning direction. -->
