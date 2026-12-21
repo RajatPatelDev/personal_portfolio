@@ -149,3 +149,25 @@
   .rail-nav a span{flex:0 0 20px;width:20px;text-align:center}
   .rail-nav a small{flex:0 1 auto;min-width:0;text-align:center;white-space:nowrap}
 }
+
+
+/* Portfolio OS v3: approved desk artwork for the 3D portfolio branch. */
+.cinematic-hero{
+  background:
+    linear-gradient(90deg,rgba(4,10,13,.30),rgba(4,12,15,.12) 54%,rgba(4,10,13,.28)),
+    linear-gradient(0deg,rgba(3,9,12,.18),rgba(3,9,12,.08)),
+    url("../images/hero-desk.webp") center center / cover no-repeat,
+    #071116;
+}
+.cinematic-hero #hero-canvas{z-index:2;opacity:.94}
+.cinematic-hero .hero-glow{z-index:1;pointer-events:none}
+.cinematic-hero .cinema-grain{z-index:3;opacity:.055}
+.cinematic-hero .hero-world{z-index:4}
+.cinematic-hero .hero-content,.cinematic-hero .hero-rail,.cinematic-hero .hero-topbar,
+.cinematic-hero .hero-process,.cinematic-hero .hero-side-stack,.cinematic-hero .hero-metrics,
+.cinematic-hero .hero-project-strip,.cinematic-hero .cinema-scroll{z-index:6}
+.cinematic-hero .hero-side-card{backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+@media(max-width:760px){
+  .cinematic-hero{background-position:center center;background-attachment:scroll}
+  .cinematic-hero #hero-canvas{opacity:.82}
+}
