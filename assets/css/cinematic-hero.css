@@ -65,8 +65,12 @@
 
 /* Refinement pass: make the vertical rail the single desktop navigation during the hero. */
 @media(min-width:761px){
-  body.hero-active>.site-header{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-110%);transition:opacity .2s,transform .2s,visibility .2s}
-  .site-header{transition:opacity .2s,transform .2s,visibility .2s}
+  /* The cinematic hero owns desktop navigation; remove the legacy header from layout flow. */
+  body.hero-active>.site-header{display:none!important}
+  body.hero-active>.cinematic-hero{margin-top:0}
+  .hero-topbar{top:24px}
+  .hero-rail{top:50%;transform:translateY(-50%);max-height:calc(100svh - 48px);overflow-y:auto;scrollbar-width:none}
+  .hero-rail::-webkit-scrollbar{display:none}
   .hero-rail{position:fixed;top:50%;left:3.1%;width:104px;min-height:548px}
   .hero-rail.is-outside-hero{opacity:0;visibility:hidden;pointer-events:none}
   .cinematic-copy{top:20%;width:min(400px,30%);left:17.2%}
