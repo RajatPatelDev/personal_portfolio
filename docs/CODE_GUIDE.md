@@ -89,7 +89,13 @@ This guide explains what each source file and its major code sections do. Keep i
 Imports the CSS modules in cascade order. Add new CSS modules here rather than linking each one separately in HTML.
 
 ### `assets/css/tokens.css`
-Defines global color, typography, layout, easing and shadow variables under `:root`.
+Defines semantic color roles, electric-turquoise and champagne accents, Liquid Glass surface/edge/highlight/blur/shadow/radius tokens, typography, layout, easing and focus-ring variables under `:root`.
+
+### `assets/css/glass.css`
+- Defines reusable `.glass-panel`, `.glass-card`, `.glass-dock`, `.glass-chip` and `.glass-button` visual primitives.
+- Applies Liquid Glass styling to the existing site header, brand mark, navigation contact link, mobile menu and hero buttons.
+- Provides a fallback when backdrop filtering is unavailable and a reduced-transparency mode.
+- Keeps all interaction semantics on native HTML elements; it adds no JavaScript behavior.
 
 ### `assets/css/base.css`
 - Reset and box sizing.
