@@ -11,7 +11,7 @@ This guide explains what each source file and its major code sections do. Keep i
 - **Site header:** brand, accessible mobile-menu button and primary navigation.
 - **Hero section:** introductory copy, Three.js canvas, primary calls to action and scroll cue.
 - **About section:** short professional introduction and learning direction.
-- **Technical expertise section:** four skill-category cards.
+- **Technical expertise section:** filterable skill-area cards with explicit evidence-context labels.
 - **Selected projects section:** LISA and TraceNest project summaries, technologies, honest status labels and native expandable project-environment details.
 - **Experience section:** current IT infrastructure support experience.
 - **Contact section:** inquiry form for name, email, topic and message, with a honeypot field and accessible submission status.
@@ -163,3 +163,15 @@ Use short comments to label logical blocks, not to repeat every CSS property or 
 - TraceNest's panel outlines the QR asset identity, profile, maintenance timeline and status concept.
 - The content is explicitly labeled as direction/concept where features are not yet implemented or deployed.
 - The disclosure remains keyboard accessible and works without JavaScript; CSS only enhances its presentation.
+
+
+### `assets/js/skills-explorer.js`
+- **Explorer lookup:** finds the filter controls, skill cards and live result region.
+- **Category filtering:** toggles each card's native `hidden` property while preserving document order.
+- **Accessible state:** synchronizes `aria-pressed` and the active visual class on each filter.
+- **Live feedback:** announces the number and category of visible skill areas.
+- **No proficiency claims:** the module filters evidence-context categories; it does not calculate or display skill ratings.
+
+### Experience and Skills Intelligence styles
+- `assets/css/cards.css` styles category filters, evidence-context labels, skill notes and the practical-work grid in the current-role card.
+- `assets/css/responsive.css` stacks the filter and experience detail layout on narrow screens.
