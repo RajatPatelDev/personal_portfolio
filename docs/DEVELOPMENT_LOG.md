@@ -173,3 +173,24 @@ For each future phase:
 ### Verification
 - Source-level checks should confirm both disclosures are nested inside their respective project cards, each summary has meaningful text, and no JavaScript dependency is required for expansion.
 - Browser keyboard, narrow-screen and visual checks remain required.
+
+
+## Portfolio OS v3.0 — Milestone 4: Experience & Skills Intelligence
+
+### Goals
+- Make the expertise section explorable by skill domain.
+- Distinguish professional experience, hands-on practice, active learning and personal-project work.
+- Present the current infrastructure-support role with concrete areas of work while avoiding invented metrics, dates or proficiency scores.
+
+### Changes
+- Added a Skills Explorer with filters for all areas, infrastructure, networking/Linux, cloud/DevOps and development/AI.
+- Added explicit evidence-context labels and short notes to each skill group.
+- Added `skills-explorer.js` to filter cards, synchronize `aria-pressed`, and announce visible results accessibly.
+- Expanded the Wipro experience card with endpoint lifecycle, device management, Windows security and IT operations focus areas.
+- Added responsive styling and reduced-motion-safe filter transitions.
+- Updated architecture and code documentation.
+
+### Verification
+- Source-level checks: verify all five filter controls map to four cards, default state shows all cards, and filter logic uses native hidden state plus accessible button state.
+- Check that no percentage-based or unsupported proficiency scores are introduced.
+- Browser keyboard, mobile layout and screen-reader announcement checks remain required.
