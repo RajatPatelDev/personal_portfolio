@@ -1,8 +1,10 @@
-name: Deploy portfolio to GitHub Pages
+name: Deploy portfolio and redesign preview
 
 on:
   push:
-    branches: ["main"]
+    branches:
+      - main
+      - redesign/3d-portfolio
   workflow_dispatch:
 
 permissions:
@@ -11,7 +13,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: "pages"
+  group: github-pages
   cancel-in-progress: true
 
 jobs:
@@ -21,16 +23,28 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout production site
         uses: actions/checkout@v4
-      - name: Configure Pages
+        with:
+          ref: main
+          path: site
+
+      - name: Checkout redesign into preview directory
+        uses: actions/checkout@v4
+        with:
+          ref: redesign/3d-portfolio
+          path: site/preview
+
+      - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
         with:
           enablement: true
-      - name: Upload site
+
+      - name: Upload production site and preview
         uses: actions/upload-pages-artifact@v3
         with:
-          path: "."
-      - name: Deploy
+          path: site
+
+      - name: Deploy combined Pages site
         id: deployment
         uses: actions/deploy-pages@v4
