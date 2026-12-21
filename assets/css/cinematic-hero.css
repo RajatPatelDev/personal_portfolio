@@ -244,3 +244,14 @@
 @media(prefers-reduced-motion:reduce){
   .cinematic-hero .rail-theme{transition:none}
 }
+
+
+/* Blog notes section added to the rail navigation. */
+.blog-section{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;padding-top:110px;padding-bottom:110px;border-top:1px solid var(--line);background:#101b21;color:#e7f0f2}
+.blog-section .section-heading h2{color:#edf5f6}
+.blog-section .muted{color:#9aadb7}
+.blog-content{max-width:560px;padding-top:34px}
+.blog-content p{color:#b0c1c8;font-size:14px;line-height:1.9;margin-bottom:22px}
+.blog-content .text-link{color:#8ce9d8}
+@media(min-width:761px){.hero-rail .rail-nav a{min-height:42px;padding-block:5px}.hero-rail{min-height:520px}}
+@media(max-width:650px){.blog-section{grid-template-columns:1fr;gap:14px;padding-top:80px;padding-bottom:85px}.blog-content{padding-top:0}}
