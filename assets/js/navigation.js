@@ -37,17 +37,30 @@ export function initNavigation() {
     const hero=document.querySelector("#home");
     const rail=document.querySelector(".hero-rail");
     if(hero){
-      // Set the initial home state synchronously so the legacy sticky header never flashes above the hero.
-      const setHeroState=(active)=>{
-        document.body.classList.toggle("hero-active",active);
-        rail?.classList.toggle("is-outside-hero",!active);
+      // Use the hero's lower edge as a stable hand-off point. IntersectionObserver
+      // can oscillate around its threshold during fast scrolls and briefly show both navs.
+      let heroActive = true;
+      let scheduled = false;
+      const updateHeroNavigation = () => {
+        const bottom = hero.getBoundingClientRect().bottom;
+        const nextActive = heroActive ? bottom > 76 : bottom > 104;
+        if (nextActive !== heroActive) {
+          heroActive = nextActive;
+          document.body.classList.toggle("hero-active", heroActive);
+          rail?.classList.toggle("is-outside-hero", !heroActive);
+        }
+        scheduled = false;
       };
-      const initialRect=hero.getBoundingClientRect();
-      setHeroState(initialRect.bottom>0 && initialRect.top<window.innerHeight);
-      const heroObserver=new IntersectionObserver(([entry])=>{
-        setHeroState(entry.isIntersecting);
-      },{threshold:.08});
-      heroObserver.observe(hero);
+      const onScroll = () => {
+        if (scheduled) return;
+        scheduled = true;
+        window.requestAnimationFrame(updateHeroNavigation);
+      };
+      heroActive = hero.getBoundingClientRect().bottom > 104;
+      document.body.classList.toggle("hero-active", heroActive);
+      rail?.classList.toggle("is-outside-hero", !heroActive);
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", onScroll, { passive: true });
     }
   } else {
     const current=SECTION_IDS.find(id=>location.hash===`#${id}`)||"home";
