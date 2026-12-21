@@ -4,7 +4,7 @@
  */
 import { initNavigation } from "./navigation.js";
 import { initCardInteractions } from "./card-interactions.js";
-import { initHeroScene } from "./hero-scene.js";
+import { initHeroScene } from "./hero-scene.js?v=liquid-glass-20261221-2";
 import { initScrollEffects } from "./scroll-effects.js";
 import { initProjectScenes } from "./project-scenes.js";
 import { initContactForm } from "./contact-form.js";
