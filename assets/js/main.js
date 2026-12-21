@@ -9,6 +9,7 @@ import { initScrollEffects } from "./scroll-effects.js";
 import { initProjectScenes } from "./project-scenes.js";
 import { initContactForm } from "./contact-form.js";
 import { initCommandDeck } from "./command-deck.js";
+import { initSkillsExplorer } from "./skills-explorer.js";
 
 // Footer utility: keep the copyright year current without manual edits.
 const year = document.querySelector("#year");
@@ -22,3 +23,4 @@ initHeroScene();
 initProjectScenes();
 initContactForm();
 initCommandDeck();
+initSkillsExplorer();
