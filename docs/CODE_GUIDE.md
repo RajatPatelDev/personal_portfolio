@@ -19,6 +19,12 @@ This guide explains what each source file and its major code sections do. Keep i
 
 ## JavaScript
 
+### `assets/js/command-deck.js`
+- **Capability checks:** skips pointer depth for reduced-motion and coarse-pointer visitors.
+- **Deck discovery:** attaches to the decorative command island only when present.
+- **Pointer response:** maps local pointer position to small CSS custom-property offsets on the island layer.
+- **Frame scheduling:** coalesces pointer movement with requestAnimationFrame and resets on pointer exit.
+
 ### `assets/js/main.js`
 - **Imports:** brings in each independent feature initializer.
 - **Footer year:** writes the current year into the footer.
@@ -84,6 +90,11 @@ This guide explains what each source file and its major code sections do. Keep i
 - Responsive two-column contact layout that stacks on tablets and phones.
 - Styled labels, inputs, select, textarea, focus states and submission feedback.
 - Hidden honeypot field and disabled/loading submit-button state.
+
+### `assets/css/command-deck.css`
+- Builds the CSS-only floating glass island, orbital environment, layered platform and central identity core.
+- Positions the current-focus panel and LISA/TraceNest project context tiles.
+- Includes a semantic project-launcher link, mobile simplification and reduced-motion static composition.
 
 ### `assets/css/main.css`
 Imports the CSS modules in cascade order. Add new CSS modules here rather than linking each one separately in HTML.
