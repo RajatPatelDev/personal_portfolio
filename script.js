@@ -118,7 +118,7 @@ document.addEventListener("click", (event) => {
 });
 
 // THEME SWITCHER
-const themeLamp = document.querySelector(".theme-pull");
+const themeLamp = document.querySelector(".theme-pull");\nconst railTheme = document.querySelector(".rail-theme");
 const themeColorMeta = document.querySelector('meta[name="theme-color"]');
 const themeStorageKey = "rajat-portfolio-theme";
 
@@ -163,7 +163,7 @@ function applyTheme(theme) {
 // New visitors start in day mode; returning visitors keep their preference.
 applyTheme(getSavedTheme());
 
-themeLamp?.addEventListener("click", () => {
+railTheme?.addEventListener("click", () => {\n  applyTheme(document.body.dataset.theme === "dark" ? "light" : "dark");\n});\n\nthemeLamp?.addEventListener("click", () => {
   const nextTheme = document.body.dataset.theme === "dark" ? "light" : "dark";
 
   themeLamp.classList.remove("is-clicked");
