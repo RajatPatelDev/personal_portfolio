@@ -12,7 +12,7 @@ This guide explains what each source file and its major code sections do. Keep i
 - **Hero section:** introductory copy, Three.js canvas, primary calls to action and scroll cue.
 - **About section:** short professional introduction and learning direction.
 - **Technical expertise section:** four skill-category cards.
-- **Selected projects section:** LISA and TraceNest project summaries, technologies and verified link/status presentation.
+- **Selected projects section:** LISA and TraceNest project summaries, technologies, honest status labels and native expandable project-environment details.
 - **Experience section:** current IT infrastructure support experience.
 - **Contact section:** inquiry form for name, email, topic and message, with a honeypot field and accessible submission status.
 - **Footer:** brand, copyright year placeholder and back-to-top link.
@@ -155,3 +155,11 @@ Defines semantic color roles, electric-turquoise and champagne accents, Liquid G
 ## Commenting convention
 
 Use short comments to label logical blocks, not to repeat every CSS property or JavaScript statement. Explain *why* a non-obvious calculation or browser API is used. Update this guide when a module's responsibility changes.
+
+
+### Project environment disclosures
+- Each project card includes a native `details/summary` disclosure for deeper product context.
+- LISA's panel outlines its modular assistant direction: conversation, memory, agent and storage layers.
+- TraceNest's panel outlines the QR asset identity, profile, maintenance timeline and status concept.
+- The content is explicitly labeled as direction/concept where features are not yet implemented or deployed.
+- The disclosure remains keyboard accessible and works without JavaScript; CSS only enhances its presentation.
