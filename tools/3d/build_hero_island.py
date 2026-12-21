@@ -20,7 +20,7 @@ OUTPUT = ROOT / "assets/models/hero/floating-island.glb"
 scene = trimesh.Scene()
 
 def material(name, rgb, metallic=0.0, roughness=0.8, alpha=1.0):
-    return PBRMaterial(name=name, baseColorFactor=[*rgb, alpha],
+    return PBRMaterial(name=name, baseColorFactor=[*(channel / 255 for channel in rgb), alpha],
         metallicFactor=metallic, roughnessFactor=roughness,
         alphaMode="BLEND" if alpha < 1 else "OPAQUE", doubleSided=True)
 
