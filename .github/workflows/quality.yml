@@ -28,3 +28,12 @@ jobs:
           node-version: 20
       - name: Validate local links, assets and modules
         run: node scripts/validate-site.mjs
+      - name: Set up Python for 3D asset validation
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build and verify hero island GLB
+        run: |
+          python -m pip install --disable-pip-version-check trimesh numpy
+          python tools/3d/build_hero_island.py
+          test -s assets/models/hero/floating-island.glb
