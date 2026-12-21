@@ -18,10 +18,10 @@ export function initCardInteractions() {
       frame = 0;
       const x = pointerX;
       const y = pointerY;
-      const rotateY = (x - 0.5) * 8;
-      const rotateX = (0.5 - y) * 8;
+      const rotateY = (x - 0.5) * 5;
+      const rotateX = (0.5 - y) * 5;
 
-      card.style.transform = `perspective(1100px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+      card.style.transform = `perspective(1100px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-2px)`;
       card.style.setProperty("--pointer-x", `${x * 100}%`);
       card.style.setProperty("--pointer-y", `${y * 100}%`);
       card.style.willChange = "transform";
