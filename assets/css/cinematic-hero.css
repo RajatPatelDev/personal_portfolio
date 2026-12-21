@@ -168,3 +168,79 @@
 .world-glass{background:transparent!important;box-shadow:inset 0 0 16px rgba(112,234,219,.035),0 0 16px rgba(112,234,219,.035)!important;border-color:rgba(194,244,237,.2)!important}
 .world-orbit{opacity:.48}
 .world-orbit-b{opacity:.35}
+
+
+/* PORTFOLIO V3 — desk backdrop and reference-aligned home composition. */
+:root{
+  --gold:#cbb68b;
+  --gold-hi:#f3d8a0;
+  --glass-edge:rgba(210,235,226,.24);
+  --glass-edge-active:rgba(105,231,216,.5);
+  --muted:#a9bbb7;
+  --accent:#65e2d0;
+  --mono:"DM Mono",monospace;
+}
+.cinematic-hero{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  color:#edf5f2;
+  background:
+    linear-gradient(90deg,rgba(4,10,13,.24),rgba(4,12,15,.1) 55%,rgba(4,10,13,.2)),
+    linear-gradient(0deg,rgba(3,9,12,.18),rgba(3,9,12,.08)),
+    url("../images/hero-desk.webp") center center/cover no-repeat,
+    #071116;
+}
+.cinematic-hero #hero-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:2;opacity:.96;pointer-events:none}
+.cinematic-hero .hero-glow{position:absolute;inset:8% 20% 18% 34%;border-radius:50%;background:radial-gradient(ellipse,rgba(50,205,192,.15),rgba(10,38,43,.04) 55%,transparent 75%);filter:blur(28px);pointer-events:none}
+.cinematic-hero .cinema-grain{z-index:3;opacity:.08}
+.cinematic-hero .hero-rail{z-index:9;border:1px solid rgba(211,232,224,.2);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+.cinematic-hero .rail-monogram{color:#f5d8a0}
+.cinematic-hero .rail-theme{color:#f6dba5;cursor:pointer;pointer-events:auto;transition:transform .2s,box-shadow .2s}
+.cinematic-hero .rail-theme:hover{transform:translateY(-2px);box-shadow:0 0 18px rgba(101,226,208,.2)}
+.cinematic-hero .hero-topbar{z-index:10}
+.cinematic-hero .hero-topbar>a{color:#edf5f2}
+.cinematic-hero .cinematic-copy{z-index:5}
+.cinematic-hero .cinematic-copy h1{margin:0 0 8px;color:#f4f7f4}
+.cinematic-hero .cinematic-copy .hero-description{color:#d0dad5}
+.cinematic-hero .hero-world{z-index:4;pointer-events:none}
+.cinematic-hero .world-backdrop{background:radial-gradient(ellipse,rgba(48,215,197,.12),rgba(13,43,46,.06) 48%,transparent 72%)}
+.cinematic-hero .world-caption{bottom:-2%;color:rgba(220,237,228,.62)}
+.cinematic-hero .hero-side-stack{z-index:8}
+.cinematic-hero .hero-side-card{border:1px solid rgba(222,244,237,.2);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.cinematic-hero .hero-music-card{padding:15px 17px}
+.cinematic-hero .hero-music-card .side-note-icon{background:rgba(101,226,208,.08)}
+.cinematic-hero .music-wave{height:22px;display:flex;align-items:center;gap:4px;margin:12px 0 0 46px}
+.cinematic-hero .music-wave span{width:3px;height:var(--bar,10px);border-radius:5px;background:linear-gradient(#f4d7a0,#65e2d0);opacity:.82}
+.cinematic-hero .music-wave span:nth-child(3n){--bar:17px}
+.cinematic-hero .music-wave span:nth-child(3n + 1){--bar:7px}
+.cinematic-hero .music-wave span:nth-child(4n){--bar:13px}
+.cinematic-hero .side-progress{height:3px;margin-top:14px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden}
+.cinematic-hero .side-progress span{display:block;width:42%;height:100%;background:linear-gradient(90deg,#65e2d0,#e8c68b);box-shadow:0 0 12px rgba(101,226,208,.55)}
+.cinematic-hero .hero-metrics div{border-color:rgba(222,244,237,.22);box-shadow:0 12px 28px rgba(0,0,0,.18)}
+.cinematic-hero .hero-project-strip{z-index:9}
+.cinematic-hero .project-strip-card{border-color:rgba(222,244,237,.24);box-shadow:0 14px 32px rgba(0,0,0,.2)}
+.cinematic-hero .project-strip-card.is-featured{background:linear-gradient(145deg,rgba(24,65,67,.9),rgba(13,29,34,.92));border-color:#65e2d0;box-shadow:0 0 30px rgba(101,226,208,.2)}
+.cinematic-hero .project-strip-card b{color:#f3f7f2}
+.cinematic-hero .project-strip-card small{color:#b8c9c1}
+.cinematic-hero .cinema-scroll{z-index:9}
+.cinematic-hero .scroll-cue{font-size:8px;letter-spacing:1.4px}
+@media(min-width:761px){
+  .cinematic-hero{min-height:650px}
+  .cinematic-copy{left:16.2%;top:20%;width:min(390px,29%)}
+  .hero-world{left:37%;top:10%;width:43%;height:59%;transform:scale(.9)}
+  .hero-side-stack{right:4.1%;top:48%;width:220px}
+  .hero-metrics{left:28%;right:27%;bottom:20%}
+  .hero-project-strip{left:32%;bottom:6%}
+}
+@media(max-width:760px){
+  .cinematic-hero{min-height:1050px;background-position:center center}
+  .cinematic-hero #hero-canvas{opacity:.75}
+  .cinematic-copy{z-index:5}
+  .hero-world{z-index:3}
+  .hero-side-stack{bottom:25%}
+  .hero-metrics{bottom:17%}
+}
+@media(prefers-reduced-motion:reduce){
+  .cinematic-hero .rail-theme{transition:none}
+}
