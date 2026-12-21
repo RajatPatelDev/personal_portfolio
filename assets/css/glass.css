@@ -1,0 +1,76 @@
+/* Liquid Glass foundation: reusable surfaces, controls, focus and navigation treatment.
+   Keep this layer decorative; native HTML elements retain all interaction semantics. */
+
+.glass-panel,
+.glass-card{
+  color:var(--text);
+  background:var(--glass-surface);
+  border:1px solid var(--glass-edge);
+  box-shadow:var(--glass-shadow),inset 0 1px 0 var(--glass-highlight);
+  -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(145%);
+  backdrop-filter:blur(var(--glass-blur)) saturate(145%);
+}
+.glass-panel{border-radius:var(--radius-glass);position:relative;isolation:isolate}
+.glass-card{border-radius:var(--radius-card);position:relative;overflow:hidden;transition:border-color .25s var(--ease),background .25s var(--ease),transform .25s var(--ease)}
+.glass-card:hover{border-color:var(--glass-edge-active);background:var(--glass-surface-hover)}
+.glass-dock{
+  display:flex;align-items:center;gap:clamp(12px,2vw,26px);
+  padding:10px 14px;border:1px solid var(--glass-edge);border-radius:var(--radius-pill);
+  background:var(--glass-surface);box-shadow:var(--glass-shadow),inset 0 1px 0 var(--glass-highlight);
+  -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(145%);backdrop-filter:blur(var(--glass-blur)) saturate(145%);
+}
+.glass-chip{display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border:1px solid var(--glass-edge);border-radius:var(--radius-pill);background:rgba(255,255,255,.035);color:var(--muted);font:500 9px var(--mono);letter-spacing:.04em}
+.glass-button{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:42px;padding:0 17px;
+  border:1px solid var(--glass-edge);border-radius:var(--radius-pill);background:var(--glass-surface);
+  color:var(--text);font:600 11px var(--sans);cursor:pointer;
+  box-shadow:inset 0 1px 0 var(--glass-highlight);
+  transition:transform .22s var(--ease),border-color .22s,background .22s,box-shadow .22s;
+}
+.glass-button:hover{transform:translateY(-2px);border-color:var(--glass-edge-active);background:var(--glass-surface-hover);box-shadow:0 8px 26px rgba(0,0,0,.22),inset 0 1px 0 var(--glass-highlight)}
+.glass-button:active{transform:translateY(0) scale(.985)}
+.glass-button-primary{border-color:rgba(112,234,219,.42);background:linear-gradient(135deg,rgba(112,234,219,.2),rgba(112,234,219,.07));color:var(--accent);box-shadow:0 0 24px rgba(112,234,219,.07),inset 0 1px 0 rgba(255,255,255,.16)}
+.glass-button-primary:hover{border-color:rgba(112,234,219,.7);background:linear-gradient(135deg,rgba(112,234,219,.27),rgba(112,234,219,.1))}
+.glass-button:disabled,.glass-button[aria-disabled="true"]{opacity:.48;cursor:not-allowed;transform:none}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:2px solid var(--focus-ring);outline-offset:4px}
+
+/* Apply the primitives to existing site chrome without changing its HTML contract. */
+.site-header{
+  width:min(var(--content),calc(100% - var(--gutter)*2));height:66px;margin:12px auto 0;padding:0 17px;
+  border:1px solid var(--glass-edge);border-radius:var(--radius-pill);
+  background:var(--glass-surface);box-shadow:var(--glass-shadow),inset 0 1px 0 var(--glass-highlight);
+  -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(145%);backdrop-filter:blur(var(--glass-blur)) saturate(145%);
+}
+.site-header.has-scrolled{background:rgba(9,17,18,.88);border-color:var(--glass-edge-active)}
+.site-header::after{left:18px;bottom:-1px;width:calc(var(--page-progress,0%) - 36px);max-width:calc(100% - 36px);height:1px;background:linear-gradient(90deg,var(--accent),var(--gold));box-shadow:0 0 12px rgba(112,234,219,.28)}
+.brand-mark{border-color:var(--glass-edge-active);border-radius:10px;color:var(--accent);background:rgba(112,234,219,.055);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.gold,.nav-contact span{color:var(--accent)}
+.nav{gap:clamp(13px,2vw,27px)}
+.nav a:hover,.nav a[aria-current="location"]{color:var(--accent)}
+.nav a[aria-current="location"]:not(.nav-contact)::after{background:var(--accent)}
+.nav-contact{padding:9px 15px;border:1px solid var(--glass-edge-active);border-radius:var(--radius-pill);background:rgba(112,234,219,.065);box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
+.nav-contact:hover{background:rgba(112,234,219,.13)}
+.menu-toggle{border:1px solid var(--glass-edge);border-radius:var(--radius-pill);background:rgba(255,255,255,.035)}
+.menu-toggle:focus-visible{outline-color:var(--focus-ring)}
+.button-primary{border-radius:var(--radius-pill);background:linear-gradient(135deg,var(--accent),#a4f5e8);color:#071211;box-shadow:0 8px 28px rgba(112,234,219,.12),inset 0 1px 0 rgba(255,255,255,.45)}
+.button-primary:hover{background:linear-gradient(135deg,#8bf1e3,#c0fff4)}
+.button-secondary{border-color:var(--glass-edge);border-radius:var(--radius-pill);background:var(--glass-surface);box-shadow:inset 0 1px 0 var(--glass-highlight);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.button-secondary:hover{border-color:var(--glass-edge-active);background:var(--glass-surface-hover)}
+.button-secondary span{color:var(--accent)}
+
+/* Fallback: preserve a clearly bounded surface when backdrop filtering is unavailable. */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .glass-panel,.glass-card,.glass-dock,.glass-button,.site-header,.button-secondary{background:var(--glass-fallback)}
+}
+@media(max-width:680px){
+  .site-header{height:58px;margin-top:9px;padding:0 11px}
+  .nav{top:57px;left:calc(var(--gutter)*-1);right:calc(var(--gutter)*-1);padding:14px var(--gutter) 18px;border:1px solid var(--glass-edge);border-top:0;border-radius:0 0 18px 18px;background:rgba(9,17,18,.97);box-shadow:0 18px 36px rgba(0,0,0,.28);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px)}
+  .nav .nav-contact{border:1px solid var(--glass-edge-active);border-radius:var(--radius-pill)}
+}
+@media(prefers-reduced-motion:reduce){
+  .glass-card,.glass-button{transition:none}
+  .glass-button:hover,.glass-button:active{transform:none}
+}
+@media(prefers-reduced-transparency:reduce){
+  .glass-panel,.glass-card,.glass-dock,.glass-button,.site-header,.button-secondary{background:var(--glass-fallback);-webkit-backdrop-filter:none;backdrop-filter:none}
+}
