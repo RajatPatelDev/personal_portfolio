@@ -12,7 +12,7 @@ A responsive, single-page portfolio for IT infrastructure, cloud, technology int
 - **Contact inquiry form:** added accessible name, email, topic and message fields with a Formspree integration placeholder. Email delivery remains inactive until the owner configures a Formspree endpoint.
 - **Milestone 4 — Experience & Skills Intelligence:** added accessible skill-domain filters, evidence-context labels and a more detailed current-role summary.
 - **Documentation pass:** project overview, development log, architecture, code guide and UI/UX guide added. Source files include section-level explanatory comments.
-- **Milestone 5 — Quality baseline:** adding automated local-link, asset, module-import, duplicate-ID and external-link safety checks. Browser QA remains a separate manual release gate.
+- **Milestone 5 — Quality baseline:** added automated local-link, asset, module-import, duplicate-ID and external-link safety checks. Browser QA remains a separate manual release gate.
 - **Preview deployment:** do not treat as live until the GitHub Actions preview workflow succeeds and the resulting URL is verified.
 
 ## Design system
@@ -79,7 +79,8 @@ Start here when exploring the project:
 | [Development Log](docs/DEVELOPMENT_LOG.md) | What changed in each development phase and why. |
 | [Architecture](docs/ARCHITECTURE.md) | Runtime flow and responsibilities of each module. |
 | [Code Guide](docs/CODE_GUIDE.md) | What each HTML, CSS and JavaScript section does. |
-| [UI/UX Guide](docs/UI_UX_GUIDE.md) | Visual rules, responsive behavior, motion and accessibility. |\n| [Portfolio OS v3.0 Blueprint](docs/PORTFOLIO_OS_V3_BLUEPRINT.md) | Approved product vision, homepage layout, Liquid Glass system, architecture, implementation phases and acceptance criteria. |
+| [UI/UX Guide](docs/UI_UX_GUIDE.md) | Visual rules, responsive behavior, motion and accessibility. |
+| [Portfolio OS v3.0 Blueprint](docs/PORTFOLIO_OS_V3_BLUEPRINT.md) | Approved product vision, homepage layout, Liquid Glass system, architecture, implementation phases and acceptance criteria. |
 
 ## Quality checks
 
