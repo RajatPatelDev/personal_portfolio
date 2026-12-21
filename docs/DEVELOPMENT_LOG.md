@@ -133,3 +133,24 @@ For each future phase:
 - Source files and the new stylesheet were fetched back from the development branch after commit.
 - Reviewed stylesheet import order and selector integration against the existing header and responsive rules.
 - Browser visual, keyboard, touch and reduced-transparency testing remains required on a local browser; GitHub source verification alone is not a visual QA pass.
+
+
+## Portfolio OS v3.0 — Milestone 2: Command Deck
+
+### Goals
+- Recompose the first viewport as a command deck rather than a centered text-only hero.
+- Introduce a central floating 3D-inspired island, project context panels and a clear project launcher.
+- Preserve the existing Three.js hero canvas as the atmospheric enhancement and keep the new island CSS-only.
+- Keep the command deck responsive, keyboard accessible and useful when motion or WebGL is unavailable.
+
+### Changes
+- Added a layered CSS command island with orbital rings, floating platform, identity core and ambient lighting.
+- Added concise current-focus, LISA and TraceNest context panels with project status language that does not imply unfinished work is shipped.
+- Added an accessible project-launcher anchor that navigates to the existing Projects section.
+- Added pointer-local parallax in `command-deck.js`, skipped for reduced-motion and coarse-pointer devices.
+- Rebalanced the hero layout for a left-aligned introduction and right-side command island on wide screens; mobile uses a simplified static composition.
+- Kept the visual island independent of Three.js so it remains visible when WebGL is unavailable.
+
+### Verification
+- Source-level checks: validate HTML landmark placement, JavaScript module registration, CSS import order and responsive/reduced-motion rules.
+- Browser visual, keyboard, touch and WebGL-failure checks remain required before production merge.
