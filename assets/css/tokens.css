@@ -1,2 +1,20 @@
-/* Design tokens: shared palette, typography, layout sizing, easing and shadow values. */
-:root{color-scheme:dark;--bg:#0c100e;--bg-raised:#111713;--panel:#151d18;--panel-hi:#1a241e;--text:#f1efe8;--muted:#9ba49a;--muted-2:#6f796f;--gold:#cbb68b;--gold-hi:#e5d4ad;--line:rgba(222,214,190,.15);--line-strong:rgba(203,182,139,.38);--sans:"Manrope",system-ui,sans-serif;--mono:"DM Mono",ui-monospace,monospace;--content:1160px;--gutter:clamp(22px,5vw,76px);--ease:cubic-bezier(.2,.75,.25,1);--shadow:0 24px 70px rgba(0,0,0,.28)}
+/* Design tokens: shared palette, Liquid Glass surfaces, typography, layout and motion. */
+:root{
+  color-scheme:dark;
+  /* Core surfaces and readable text. */
+  --bg:#080d0e;--bg-raised:#0d1516;--panel:#111c1d;--panel-hi:#172526;
+  --text:#f1f5f1;--muted:#9eadaa;--muted-2:#74817e;
+  /* Accent roles: electric turquoise is primary; champagne is reserved for warmth. */
+  --accent:#70eadb;--accent-hi:#a4f5e8;--gold:#cbb68b;--gold-hi:#e5d4ad;
+  --line:rgba(222,235,229,.13);--line-strong:rgba(112,234,219,.34);
+  --focus-ring:#a4f5e8;
+  /* Glass roles: opacity, edge highlight and blur are centralized for consistency. */
+  --glass-surface:rgba(14,25,26,.66);--glass-surface-hover:rgba(20,37,38,.82);
+  --glass-fallback:#101b1c;--glass-edge:rgba(220,244,237,.15);
+  --glass-edge-active:rgba(112,234,219,.38);--glass-highlight:rgba(255,255,255,.13);
+  --glass-shadow:0 18px 54px rgba(0,0,0,.28);--glass-blur:20px;
+  --radius-glass:22px;--radius-card:18px;--radius-pill:999px;
+  --sans:"Manrope",system-ui,sans-serif;--mono:"DM Mono",ui-monospace,monospace;
+  --content:1160px;--gutter:clamp(22px,5vw,76px);
+  --ease:cubic-bezier(.2,.75,.25,1);--shadow:0 24px 70px rgba(0,0,0,.28)
+}
