@@ -36,3 +36,25 @@
 @keyframes scene-core-hover{0%,100%{translate:0 0}50%{translate:0 -7px}}
 @media(max-width:680px){.lisa-node,.trace-data{font-size:6px;padding:4px 6px}.lisa-orbit-one{width:190px}.lisa-orbit-three{width:220px}.trace-orbit-two{width:205px}}
 @media(prefers-reduced-motion:reduce){.project-scene-layer,.lisa-orbit-one,.lisa-orbit-two,.trace-orbit-one,.trace-orbit-two,.lisa-core,.trace-cube{animation:none!important;transition:none!important}}
+
+ 
+/* M3 project environments: native disclosures expose useful detail without modal dependencies. */
+.project-details{margin-top:14px;border-top:1px solid var(--line);color:var(--text)}
+.project-details summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;cursor:pointer;list-style:none;color:var(--gold-hi);font:500 9px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.project-details summary::-webkit-details-marker{display:none}
+.project-details summary::after{content:"";position:absolute}
+.project-details summary span{display:grid;place-items:center;width:22px;height:22px;border:1px solid var(--line);border-radius:50%;font:14px var(--sans);transition:transform .2s ease,border-color .2s ease}
+.project-details[open] summary span{transform:rotate(45deg);border-color:var(--glass-edge-active)}
+.project-details summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:3px}
+.project-detail-content{padding:7px 0 5px;animation:detail-reveal .24s ease-out}
+.detail-kicker{margin:0 0 9px;color:var(--muted-2);font:8px var(--mono);letter-spacing:.14em}
+.project-detail-content h4{margin:0 0 9px;font:600 15px/1.45 var(--sans);letter-spacing:-.025em}
+.project-detail-content>p:not(.detail-kicker):not(.detail-footnote){margin:0 0 15px;color:var(--muted);font-size:10px;line-height:1.8}
+.project-detail-content ul{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.project-detail-content li{display:grid;grid-template-columns:minmax(105px,.7fr) minmax(0,1.3fr);gap:12px;padding-top:9px;border-top:1px solid rgba(255,255,255,.055);font-size:9px;line-height:1.65}
+.project-detail-content li strong{color:var(--text);font-weight:600}
+.project-detail-content li span{color:var(--muted)}
+.project-detail-content .detail-footnote{margin:14px 0 0;color:var(--muted-2);font-size:8px;line-height:1.7}
+@keyframes detail-reveal{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:420px){.project-detail-content li{grid-template-columns:1fr;gap:2px}}
+@media(prefers-reduced-motion:reduce){.project-details summary span,.project-detail-content{animation:none!important;transition:none!important}}
