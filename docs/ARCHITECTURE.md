@@ -22,6 +22,7 @@ index.html
         ├── scroll-effects.js
         ├── hero-scene.js
         ├── project-scenes.js
+        ├── command-deck.js
         └── contact-form.js
 ```
 
@@ -84,3 +85,8 @@ Adds pointer-driven parallax to the decorative visual layers inside project visu
 - Respect `prefers-reduced-motion`.
 - Keep external dependencies limited; Three.js is dynamically loaded only for the hero enhancement. Project-card scenes use CSS 3D transforms and do not create another WebGL renderer.
 - Keep glass styling in a dedicated CSS layer with centralized tokens and a no-blur fallback; preserve native HTML interaction semantics.
+
+
+## Project environments (Milestone 3)
+
+The Projects section contains two distinct, CSS-rendered environments for LISA and TraceNest. Each visual scene is decorative; the project title, status, description and repository link remain readable in the document flow. A native HTML `details/summary` disclosure reveals the project's current direction and architecture notes without requiring a modal framework or client-side state manager. This preserves keyboard operation and a functional baseline when JavaScript is unavailable.
