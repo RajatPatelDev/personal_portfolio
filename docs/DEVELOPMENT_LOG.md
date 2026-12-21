@@ -154,3 +154,22 @@ For each future phase:
 ### Verification
 - Source-level checks: validate HTML landmark placement, JavaScript module registration, CSS import order and responsive/reduced-motion rules.
 - Browser visual, keyboard, touch and WebGL-failure checks remain required before production merge.
+
+
+## Portfolio OS v3.0 — Milestone 3: Project Environments
+
+### Goals
+- Give LISA and TraceNest distinct, explorable product spaces within the Projects section.
+- Explain each project's purpose and product direction without presenting planned capabilities as shipped features.
+- Keep the interaction accessible and lightweight within the static-site architecture.
+
+### Changes
+- Added native expandable detail panels to both project environments.
+- LISA's panel describes the modular assistant direction across conversation, memory, agent and local-first storage layers.
+- TraceNest's panel describes its QR asset identity, profile, maintenance timeline and status concepts.
+- Added a shared visual treatment for disclosures, structured capability rows, focus states and reduced-motion behavior.
+- Updated architecture and code documentation to describe the project environment interaction.
+
+### Verification
+- Source-level checks should confirm both disclosures are nested inside their respective project cards, each summary has meaningful text, and no JavaScript dependency is required for expansion.
+- Browser keyboard, narrow-screen and visual checks remain required.
