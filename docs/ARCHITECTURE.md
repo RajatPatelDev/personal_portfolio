@@ -23,6 +23,7 @@ index.html
         ├── hero-scene.js
         ├── project-scenes.js
         ├── command-deck.js
+        ├── skills-explorer.js
         └── contact-form.js
 ```
 
@@ -41,6 +42,9 @@ Adds subtle pointer-driven depth to the CSS command island. It is disabled for r
 
 ### main.js
 Application entry point. Imports and starts each independent feature module and updates the footer year.
+
+### skills-explorer.js
+Filters the expertise cards by category, updates `aria-pressed`, hides non-matching cards with the native `hidden` attribute and announces the current result count. It does not assign proficiency scores or infer skill levels.
 
 ### navigation.js
 Controls the mobile menu, closes it after navigation or Escape, and tracks the visible page section to set `aria-current="location"` on the matching navigation link.
@@ -72,7 +76,7 @@ Adds pointer-driven parallax to the decorative visual layers inside project visu
 | hero.css | Hero layout, canvas layering, typography, actions and scroll cue. |
 | sections.css | Section layout, text hierarchy, grids, reveal transitions and layout correction. |
 | contact-form.css | Responsive contact inquiry form, field states and submission feedback. |
-| cards.css | Skill, project and experience cards, 3D depth, lighting and card animations. |
+| cards.css | Skill, project and experience cards, Skills Explorer controls, experience detail layout, 3D depth, lighting and card animations. |
 | project-scenes.css | Dedicated layered 3D visuals and motion for LISA and TraceNest. |
 | responsive.css | Tablet/mobile layout and reduced-motion overrides. |
 
@@ -90,3 +94,8 @@ Adds pointer-driven parallax to the decorative visual layers inside project visu
 ## Project environments (Milestone 3)
 
 The Projects section contains two distinct, CSS-rendered environments for LISA and TraceNest. Each visual scene is decorative; the project title, status, description and repository link remain readable in the document flow. A native HTML `details/summary` disclosure reveals the project's current direction and architecture notes without requiring a modal framework or client-side state manager. This preserves keyboard operation and a functional baseline when JavaScript is unavailable.
+
+
+## Experience and Skills Intelligence (Milestone 4)
+
+The Expertise section uses four evidence-context categories: professional experience, hands-on labs/practice, learning/exploration and personal projects. A small filter module lets visitors show one category or all categories. Filters update native `hidden` state, `aria-pressed` and a polite live result message. The Experience section expands the current infrastructure-support role into practical work areas without adding unverified dates, metrics or seniority claims.
