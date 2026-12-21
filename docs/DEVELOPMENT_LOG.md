@@ -215,3 +215,24 @@ For each future phase:
 - Automated static checks do not replace desktop/mobile browser testing, keyboard and screen-reader testing, contrast measurement, performance profiling or WebGL fallback testing.
 - Preview deployment must be confirmed from the exact latest commit's GitHub Actions run and the deployed URL must be checked before merge.
 - Production `main` remains untouched until explicit approval.
+
+
+## Portfolio OS v3.0 — Cinematic Desktop Home
+
+### Goals
+- Rework the desktop home section around the supplied cinematic workstation reference.
+- Build a procedural, interactive 3D centerpiece rather than using a flat screenshot as the background.
+- Keep project and professional claims accurate, with a responsive composition for smaller screens.
+
+### Changes
+- Rebuilt the home hero with a glass navigation rail, availability/social controls, introduction, workflow markers, current-build panel, portfolio metrics and featured-project strip.
+- Added a dedicated cinematic-hero.css layer while keeping existing section styles and static fallbacks.
+- Replaced the abstract wireframe-only Three.js scene with a procedural floating island, glass dome, waterfall, small architecture, vegetation, orbital paths and ambient particles.
+- Added accessible previous/next controls for the featured-project strip; it does not autoplay.
+- Updated hero project labels and metrics to reflect current LISA and TraceNest work and the portfolio itself.
+- Added responsive tablet/mobile layout rules and reduced-motion behavior.
+
+### Verification boundaries
+- GitHub source readback confirms the new files and imports are present on redesign/3d-portfolio.
+- Visual browser testing, touch/keyboard interaction checks, WebGL fallback testing, mobile viewport checks and performance profiling are still required.
+- No production merge or deployment is claimed; main remains untouched.
