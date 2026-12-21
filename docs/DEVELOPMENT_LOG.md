@@ -111,3 +111,25 @@ For each future phase:
 - Three.js is loaded from jsDelivr, so the interactive hero requires network access to that CDN.
 - Verify keyboard navigation, touch behavior, mobile layout, WebGL fallback and reduced-motion behavior during browser testing.
 - The future personal 3D model integration point has not yet been implemented.
+
+
+## Portfolio OS v3.0 — Milestone 1: Liquid Glass foundation
+
+### Goals
+- Establish the new obsidian, electric-turquoise and champagne design language.
+- Create reusable glass surface and control primitives.
+- Apply the foundation to existing navigation and primary actions without changing the page's semantic HTML or JavaScript contracts.
+- Preserve fallbacks, responsive behavior and reduced-motion support.
+
+### Changes
+- Expanded `tokens.css` with semantic accent, glass surface, edge, highlight, blur, shadow, radius and focus tokens.
+- Added `assets/css/glass.css` with reusable `.glass-panel`, `.glass-card`, `.glass-dock`, `.glass-chip` and `.glass-button` primitives.
+- Applied the Liquid Glass treatment to the existing site header, mobile navigation, brand mark, navigation contact link and hero buttons.
+- Added a backdrop-filter fallback and a reduced-transparency fallback.
+- Kept native anchors and buttons as the interaction layer; no new JavaScript dependency was introduced.
+- Registered the new stylesheet after responsive styles so the new design layer can intentionally override the previous visual foundation.
+
+### Verification
+- Source files and the new stylesheet were fetched back from the development branch after commit.
+- Reviewed stylesheet import order and selector integration against the existing header and responsive rules.
+- Browser visual, keyboard, touch and reduced-transparency testing remains required on a local browser; GitHub source verification alone is not a visual QA pass.
