@@ -77,4 +77,4 @@ Adds pointer-driven parallax to the decorative visual layers inside project visu
 - Prefer CSS for presentation and JavaScript only for interaction/state.
 - Use feature detection and graceful fallbacks.
 - Respect `prefers-reduced-motion`.
-- Keep external dependencies limited; Three.js is dynamically loaded only for the hero enhancement. Project-card scenes use CSS 3D transforms and do not create another WebGL renderer.
+- Keep external dependencies limited; Three.js is dynamically loaded only for the hero enhancement. Project-card scenes use CSS 3D transforms and do not create another WebGL renderer.\n- Keep glass styling in a dedicated CSS layer with centralized tokens and a no-blur fallback; preserve native HTML interaction semantics.
