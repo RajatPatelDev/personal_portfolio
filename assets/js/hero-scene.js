@@ -128,7 +128,7 @@ export async function initHeroScene(){
     // Prefer the authored GLB island. Keep the procedural world visible if the model
     // cannot be fetched (offline, CDN failure, or a local preview without the build step).
     try{
-      const {GLTFLoader}=await import("https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/GLTFLoader.js");
+      const {GLTFLoader}=await import("https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/GLTFLoader.js/+esm");
       const loader=new GLTFLoader();
       const modelUrl=new URL("../models/hero/floating-island.glb",import.meta.url);
       const gltf=await loader.loadAsync(modelUrl.href);
