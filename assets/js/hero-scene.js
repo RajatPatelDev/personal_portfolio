@@ -125,6 +125,45 @@ export async function initHeroScene(){
     const cyan=new THREE.PointLight(0x50d9cc,10,12);cyan.position.set(-2,-1,3);scene.add(cyan);
     const fill=new THREE.DirectionalLight(0xb4e9dc,1.65);fill.position.set(-4,1,-3);scene.add(fill);
 
+    // Prefer the authored GLB island. Keep the procedural world visible if the model
+    // cannot be fetched (offline, CDN failure, or a local preview without the build step).
+    try{
+      const {GLTFLoader}=await import("https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/GLTFLoader.js");
+      const loader=new GLTFLoader();
+      const modelUrl=new URL("../models/hero/floating-island.glb",import.meta.url);
+      const gltf=await loader.loadAsync(modelUrl.href);
+      const island=gltf.scene;
+      island.name="Portfolio hero island GLB";
+      island.position.set(0,.02,0);
+      island.scale.setScalar(1);
+      island.traverse(node=>{
+        if(node.isMesh){
+          node.castShadow=false;
+          node.receiveShadow=false;
+          if(node.material){
+            node.material.needsUpdate=true;
+            if(node.material.transparent)node.material.depthWrite=false;
+          }
+        }
+      });
+      // Retain the independently animated orbital rings and remove only procedural
+      // island geometry after the GLB is fully loaded and ready to display.
+      for(const child of [...world.children]){
+        if(child===orbits)continue;
+        world.remove(child);
+        child.traverse?.(node=>{
+          node.geometry?.dispose();
+          if(Array.isArray(node.material))node.material.forEach(item=>item.dispose());
+          else node.material?.dispose();
+        });
+      }
+      world.add(island);
+      canvas.classList.add("has-glb-model");
+    }catch(modelError){
+      console.warn("Hero GLB unavailable; using procedural island fallback.",modelError);
+      canvas.classList.add("uses-procedural-fallback");
+    }
+
     const resize=()=>{
       const {width,height}=canvas.getBoundingClientRect();if(!width||!height)return;
       renderer.setSize(width,height,false);camera.aspect=width/height;camera.updateProjectionMatrix();
