@@ -59,7 +59,8 @@ for (const entry of moduleFiles) {
   const source = await readFile(entryPath, "utf8");
   for (const match of source.matchAll(/\bfrom\s*["'](\.[^"']+)["']|\bimport\s*["'](\.[^"']+)["']/g)) {
     const specifier = match[1] || match[2];
-    const target = resolve(dirname(entryPath), normalize(specifier));
+    const cleanSpecifier = specifier.split(/[?#]/, 1)[0];
+    const target = resolve(dirname(entryPath), normalize(cleanSpecifier));
     if (!(await exists(target))) fail(`Missing JS import: ${entry} -> ${specifier}`);
   }
 }
