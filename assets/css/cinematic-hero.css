@@ -108,3 +108,21 @@
 .hero-world{isolation:isolate}
 .world-backdrop{opacity:.48}
 .world-glass{background:linear-gradient(140deg,rgba(158,226,216,.035),rgba(19,62,63,.045) 52%,rgba(9,20,21,.12));box-shadow:inset 0 0 24px rgba(112,234,219,.07),0 0 26px rgba(112,234,219,.06)}
+
+
+/* Cinematic island readability pass: clearer glass, stronger center lighting and balanced desktop composition. */
+.cinematic-hero #hero-canvas{opacity:1;filter:saturate(1.12) contrast(1.06)}
+.cinematic-hero .hero-glow{opacity:1;background:radial-gradient(ellipse at 58% 48%,rgba(72,221,202,.2),rgba(216,185,126,.075) 43%,transparent 72%)}
+.hero-world{left:37%;top:7%;width:47%;height:72%}
+.world-backdrop{opacity:.72;background:radial-gradient(ellipse,rgba(73,210,192,.2),rgba(24,67,60,.16) 48%,rgba(213,174,111,.07) 66%,transparent 78%)}
+.world-glass{border-color:rgba(205,246,236,.56);background:linear-gradient(138deg,rgba(190,239,226,.075),rgba(31,88,81,.075) 48%,rgba(9,20,21,.16));box-shadow:inset 0 0 52px rgba(137,238,218,.12),0 0 56px rgba(112,234,219,.13),0 0 110px rgba(204,177,126,.06);backdrop-filter:blur(.25px)}
+.world-orbit{border-color:rgba(130,238,220,.44);box-shadow:0 0 34px rgba(112,234,219,.16),inset 0 0 30px rgba(112,234,219,.08)}
+.world-orbit-b{border-color:rgba(224,197,146,.48)}
+@media(min-width:1101px){
+  .cinematic-copy{top:22%;width:min(430px,32%)}
+  .hero-side-stack{top:50%;width:238px}
+  .hero-project-strip{left:32%;bottom:7%}
+}
+@media(min-width:761px) and (max-height:820px){
+  .hero-world{top:4%;height:68%;transform:scale(.9)}
+}
