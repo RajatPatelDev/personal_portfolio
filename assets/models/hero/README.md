@@ -35,3 +35,8 @@ The builder writes:
 ## Optimization
 
 The builder merges meshes by material to reduce draw calls. Before production deployment, inspect the GLB in Blender and verify transparent dome sorting, normals, scale and material appearance in the target browser.
+
+
+## Deployment
+
+The Pages workflow builds this GLB during deployment and places it in the preview site's `assets/models/hero/` directory. The binary is generated in CI rather than committed to Git, keeping the source repository lightweight. The browser loader resolves the model relative to the JavaScript module URL, so the same code works under the GitHub Pages `/personal_portfolio/preview/` path. If the model request fails, the existing procedural Three.js island remains visible.
